@@ -1,0 +1,418 @@
+.homeHero {
+  position: relative;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-block-size: 900px;
+  background: var(--bg-page);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/assets/figma/concept-2/hero-tunnel.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+  transition: opacity 1.10s var(--motion-easing);
+}
+
+.sceneStep1 {
+  opacity: 0.85;
+  transition-duration: 1.10s;
+}
+
+.sceneStep2 {
+  opacity: 1;
+  transition-duration: 0.90s;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #060a12e6, #060a128a 50%, #060a1200) bottom / 100% 420px no-repeat,
+    linear-gradient(to right, #060a12f2, #060a1291 50%, #060a1200) left / 980px 100% no-repeat;
+}
+
+:global(html[dir='rtl']) .scrim {
+  background:
+    linear-gradient(to top, #060a12e6, #060a128a 50%, #060a1200) bottom / 100% 420px no-repeat,
+    linear-gradient(to left, #060a12f2, #060a1291 50%, #060a1200) right / 980px 100% no-repeat;
+}
+
+.ticksDesktop,
+.ticksMobile {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ticksDesktop {
+  inset: 28px;
+  inline-size: calc(100% - 56px);
+  block-size: calc(100% - 56px);
+}
+
+.ticksMobile {
+  display: none;
+  inset: 14px;
+  inline-size: calc(100% - 28px);
+  block-size: calc(100% - 28px);
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding-block-start: 168px;
+  padding-inline: 64px;
+  box-sizing: border-box;
+}
+
+.chipWrap {
+  display: inline-flex;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-en-display);
+  font-weight: 600;
+  font-size: var(--type-en-display-size);
+  line-height: var(--type-en-display-line);
+  letter-spacing: var(--type-en-display-tracking);
+  color: var(--text-primary);
+}
+
+:global(html[dir='rtl']) .heading {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-display-size);
+  line-height: var(--type-ar-display-line);
+  letter-spacing: 0;
+}
+
+.headingAccent {
+  color: var(--text-accent);
+}
+
+.description {
+  margin: 0;
+  max-inline-size: 520px;
+  font-family: var(--font-en-body);
+  font-weight: 400;
+  font-size: var(--type-en-body-large-size);
+  line-height: var(--type-en-body-large-line);
+  color: var(--text-muted);
+}
+
+:global(html[dir='rtl']) .description {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-large-size);
+  line-height: var(--type-ar-body-large-line);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.scoreboard {
+  position: absolute;
+  inset-inline: 64px;
+  inset-block-end: 64px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  block-size: 112px;
+  border: 1px solid var(--glass-stroke);
+  border-radius: 18px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(12px);
+  direction: ltr;
+  box-sizing: border-box;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 32px;
+  border-inline-start: 1px solid var(--glass-stroke);
+  box-sizing: border-box;
+}
+
+.stat:first-child {
+  border-inline-start: 0;
+}
+
+.statValue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-en-display);
+  font-weight: 500;
+  font-size: var(--type-en-number-size);
+  line-height: var(--type-en-number-line);
+  letter-spacing: var(--type-en-number-tracking);
+  color: var(--text-primary);
+}
+
+.statAccent {
+  color: var(--text-accent);
+}
+
+.statLabel {
+  font-family: var(--font-en-body);
+  font-weight: 400;
+  font-size: var(--type-en-body-small-size);
+  line-height: var(--type-en-body-small-line);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.stat[dir='rtl'] .statLabel {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-small-size);
+  line-height: var(--type-ar-body-small-line);
+}
+
+.mobileScoreboard {
+  display: none;
+}
+
+.revealStep1 {
+  animation: riseFade 1.10s var(--motion-easing) forwards;
+}
+
+.revealStep2 {
+  animation: riseFade 0.90s var(--motion-easing) forwards;
+}
+
+.hiddenUntilStep1,
+.hiddenUntilStep2 {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes riseFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes riseFade8 {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    min-block-size: 780px;
+  }
+
+  .scrim {
+    background: linear-gradient(to top, #060a12f7, #060a12bf 45%, #060a1240);
+  }
+
+  :global(html[dir='rtl']) .scrim {
+    background: linear-gradient(to top, #060a12f7, #060a12bf 45%, #060a1240);
+  }
+
+  .ticksDesktop {
+    display: none;
+  }
+
+  .ticksMobile {
+    display: block;
+  }
+
+  .content {
+    gap: 18px;
+    padding-block-start: 350px;
+    padding-inline: 24px;
+  }
+
+  .heading {
+    font-size: var(--type-en-mobile-display-size);
+    line-height: var(--type-en-mobile-display-line);
+    letter-spacing: var(--type-en-mobile-display-tracking);
+  }
+
+  .heading span:nth-child(2) {
+    font-size: var(--type-en-mobile-h1-size);
+    line-height: var(--type-en-mobile-h1-line);
+    letter-spacing: var(--type-en-mobile-h1-tracking);
+  }
+
+  :global(html[dir='rtl']) .heading {
+    font-size: var(--type-ar-mobile-display-size);
+    line-height: var(--type-ar-mobile-display-line);
+    letter-spacing: 0;
+    font-family: var(--font-ar);
+  }
+
+  :global(html[dir='rtl']) .heading span:nth-child(2) {
+    font-size: 28px;
+    line-height: 1.12;
+    letter-spacing: -1px;
+    font-family: var(--font-ar);
+  }
+
+  .description {
+    font-size: var(--type-en-body-size);
+    line-height: var(--type-en-body-line);
+  }
+
+  :global(html[dir='rtl']) .description {
+    font-size: var(--type-ar-body-size);
+    line-height: var(--type-ar-body-line);
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+    inline-size: 100%;
+  }
+
+  .actions a {
+    inline-size: 100%;
+  }
+
+  .scoreboard {
+    display: none;
+  }
+
+  .mobileScoreboard {
+    display: block;
+    padding: 8px 16px 16px;
+    background: var(--bg-page);
+  }
+
+  .mobileGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    direction: ltr;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .mobileGridShown {
+    opacity: 1;
+    transform: translateY(0);
+    animation: riseFade8 0.90s var(--motion-easing) forwards;
+  }
+
+  .mobileStat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    background: var(--bg-surface);
+    box-sizing: border-box;
+  }
+
+  .mobileStat[dir='rtl'] {
+    align-items: flex-start;
+  }
+
+  .mobileStat .statValue {
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .mobileStat .statLabel {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .mobileStat[dir='rtl'] .statLabel {
+    font-family: var(--font-ar);
+    font-size: 13px;
+    line-height: 1.75;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .content {
+    padding-block-start: 260px;
+    padding-inline: 48px;
+    max-inline-size: 680px;
+  }
+
+  .heading {
+    font-size: 48px;
+    line-height: 1.08;
+  }
+
+  .heading span:nth-child(2) {
+    font-size: 40px;
+  }
+
+  :global(html[dir='rtl']) .heading {
+    font-size: 44px;
+    line-height: 1.32;
+  }
+
+  :global(html[dir='rtl']) .heading span:nth-child(2) {
+    font-size: 38px;
+    line-height: 1.16;
+  }
+
+  .content {
+    margin-inline: auto;
+    padding-block-start: 240px;
+  }
+
+  .scoreboard {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    transition: none;
+  }
+
+  .revealStep1,
+  .revealStep2,
+  .mobileGridShown {
+    animation: none;
+  }
+
+  .hiddenUntilStep1,
+  .hiddenUntilStep2,
+  .mobileGrid {
+    opacity: 1;
+    transform: none;
+  }
+}

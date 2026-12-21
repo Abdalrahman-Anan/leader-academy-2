@@ -1,0 +1,103 @@
+{
+  "Navigation": {
+    "label": "Main navigation",
+    "skip": "Skip to content",
+    "brand": "Leader Academy home",
+    "map": "Map",
+    "mapLabel": "Open stadium map",
+    "cart": "Open cart",
+    "back": "Go back",
+    "previous": "Previous page",
+    "next": "Next page",
+    "current": "{page} — open stadium map",
+    "language": "Switch to Arabic",
+    "languageLabel": "Language",
+    "menu": "Navigation menu",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu",
+    "preferences": "Preferences",
+    "getStarted": "Get Started",
+    "zone": "ZONE {number} / 09",
+    "classesMenu": "Classes navigation",
+    "allClasses": "All classes",
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "classes": "Classes",
+    "timetable": "Timetable",
+    "trainers": "Trainers",
+    "shop": "Shop",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "zones": {
+      "home": "Kick-off",
+      "about": "Clubhouse",
+      "services": "Training ground",
+      "classes": "Tactics room",
+      "trainers": "Players' tunnel",
+      "shop": "Locker room",
+      "contact": "Press room",
+      "signIn": "The gate"
+    }
+  },
+  "Theme": {"label": "Theme", "Day": "Day", "Night": "Night"},
+  "HomeHero": {
+    "eyebrow": "LEADER ACADEMY — 2023",
+    "headingFirst": "YOUR PATH TO",
+    "headingMiddle": "PROFESSIONALISM",
+    "headingLast": "BEGINS HERE",
+    "description": "Want to join the professional league? Join us and reserve your seat with the professionals.",
+    "start": "Start Now",
+    "services": "View Services",
+    "statsLabel": "Leader Academy in numbers",
+    "members": "Happy Members",
+    "classes": "Weekly Classes",
+    "trainers": "Certified Trainers",
+    "satisfaction": "Customer Satisfaction"
+  },
+  "Journeys": {
+    "aboutLabel": "About Leader Academy",
+    "aboutTitle": "Empowering your professional journey",
+    "aboutBody": "Leader Academy is designed to empower your professional journey by providing a supportive community, personalized training plans, and access to the best clubs in the Kingdom. Our mission is to help you achieve your goals and build a career that you're proud of.",
+    "established": "EST. 2023",
+    "about": "About",
+    "pathsLabel": "Football Paths",
+    "pathsTitle": "Choose your football path",
+    "gender": "Select team",
+    "men": "Men",
+    "women": "Women",
+    "previous": "Previous path",
+    "next": "Next path",
+    "more": "View More",
+    "cards": {
+      "ball": {
+        "level": "ALL LEVELS",
+        "ages": "Ages: 10–12",
+        "name": "Ball Mastery",
+        "tagline": "Build confident control and technique",
+        "description": "Develop close control, passing, and first touch through progressive football coaching tailored to your experience."
+      },
+      "intel": {
+        "level": "INTERMEDIATE",
+        "ages": "Ages: 13–15",
+        "name": "Game Intelligence",
+        "tagline": "Read the game and make better decisions",
+        "description": "Build football awareness, movement off the ball, and quick decision-making through coached drills and small-sided play."
+      },
+      "match": {
+        "level": "ELITE",
+        "ages": "Ages: 16–18",
+        "name": "Match Readiness",
+        "tagline": "Prepare for the pace of competition",
+        "description": "Practice football-specific movement, positioning, and match preparation in a supportive training environment."
+      },
+      "elite": {
+        "level": "ADVANCED",
+        "ages": "Ages: 19–21",
+        "name": "Elite Performance",
+        "tagline": "Take your football performance further",
+        "description": "Refine advanced technique, tactical execution, and match performance through structured football coaching."
+      }
+    }
+  }
+}

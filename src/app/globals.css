@@ -1,0 +1,21 @@
+@import '../styles/reset.css';
+@import '../styles/theme.css';
+
+/* Global infrastructure only. Component styling belongs in CSS Modules. */
+
+.page-shell {
+  min-block-size: 100vh;
+}
+
+@media (max-width: 1023px) {
+  .page-shell {
+    padding-block-end: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    margin-inline-start: var(--nav-rail-width);
+  }
+}

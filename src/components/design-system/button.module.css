@@ -1,0 +1,130 @@
+.button {
+  display: inline-flex;
+  min-block-size: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  padding: 0 var(--button-padding-inline);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-en-body);
+  font-size: var(--type-en-button-size);
+  font-weight: 700;
+  line-height: var(--type-en-button-line);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-button-duration) var(--motion-easing),
+    border-color var(--motion-button-duration) var(--motion-easing),
+    color var(--motion-button-duration) var(--motion-easing),
+    box-shadow var(--motion-button-duration) var(--motion-easing),
+    gap var(--motion-button-duration) var(--motion-easing);
+}
+
+.button[dir='rtl'] {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-button-size);
+  font-weight: 600;
+  line-height: var(--type-ar-button-line);
+}
+
+.primary {
+  color: var(--accent-on);
+  background: var(--accent-default);
+}
+
+.primary:hover {
+  gap: 16px;
+  background: var(--accent-hover);
+  box-shadow: 0 8px 28px #c7ff2e59;
+}
+
+.secondary {
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.secondary:hover {
+  gap: 16px;
+  border-color: var(--accent-default);
+  background: var(--glass-fill);
+}
+
+.ghost {
+  min-block-size: 32px;
+  gap: var(--space-12);
+  padding: 0;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.ghost:hover {
+  gap: 16px;
+  color: var(--text-accent);
+}
+
+.ghost:hover .arrowDefault {
+  opacity: 0;
+}
+
+.ghost:hover .arrowHover {
+  opacity: 1;
+}
+
+.arrow {
+  position: relative;
+  display: block;
+  inline-size: 15px;
+  block-size: 14px;
+  flex: 0 0 15px;
+}
+
+.arrow img {
+  position: absolute;
+  inset: -6.43% -6%;
+  max-inline-size: none;
+}
+
+.arrowDefault {
+  opacity: 1;
+  transition: opacity var(--motion-button-duration) var(--motion-easing);
+}
+
+.arrowHover {
+  opacity: 0;
+  transition: opacity var(--motion-button-duration) var(--motion-easing);
+}
+
+:global(:root[data-theme='Day']) .arrowDefault {
+  opacity: 0;
+}
+
+:global(:root[data-theme='Day']) .arrowDay {
+  opacity: 1;
+}
+
+:global(:root[data-theme='Day']) .ghost:hover .arrowDefault,
+:global(:root[data-theme='Day']) .ghost:hover .arrowDay {
+  opacity: 0;
+}
+
+:global(:root[data-theme='Day']) .ghost:hover .arrowHover {
+  opacity: 0;
+}
+
+:global(:root[data-theme='Day']) .ghost:hover .arrowDayHover {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .arrowDefault,
+  .arrowHover {
+    transition: none;
+  }
+}

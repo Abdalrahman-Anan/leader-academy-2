@@ -1,0 +1,22 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--chip-padding-block) var(--space-12);
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-chip);
+  background: var(--glass-fill);
+  color: var(--text-primary);
+  backdrop-filter: blur(var(--blur-chip));
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  white-space: nowrap;
+}
+
+:global(html[dir='rtl']) .chip {
+  font-family: var(--font-ar);
+  line-height: var(--type-ar-label-line);
+  letter-spacing: 0;
+}
+
+.chip img { flex: 0 0 auto; }
