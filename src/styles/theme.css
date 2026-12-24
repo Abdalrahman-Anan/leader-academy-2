@@ -20,6 +20,16 @@
   --glass-stroke: #ffffff1a;
   --status-live: #ff4d4d;
   --scrim-strong: #060a12e0;
+  --media-surface: #060a12;
+  --media-text: #eef3ff;
+  --media-text-muted: #8b97ae;
+  --media-scrim-strong: #060a12e6;
+  --media-scrim-mid: #060a128a;
+  --media-scrim-mobile-strong: #060a12f2;
+  --media-scrim-mobile-mid: #060a1291;
+  --media-scrim-clear: #060a1200;
+  --coach-scrim-strong: #060a12eb;
+  --coach-scrim-mid: #060a1233;
 
   --space-2: 2px;
   --space-4: 4px;
@@ -54,6 +64,30 @@
   --field-padding-inline: 16px;
   --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-button-duration: 0.25s;
+  --motion-class-switch-duration: 0.6s;
+
+  /* Classes Tactics Board: verified, theme-invariant pitch and section radii. */
+  --tactics-pitch-surface: #0a211a;
+  --tactics-pitch-stripe: #ffffff03;
+  --radius-tactics-pitch: 28px;
+  --radius-tactics-pitch-mobile: 22px;
+  --radius-tactics-pass-mobile: 20px;
+  --radius-tactics-fact: 14px;
+
+  /* Shop: verified, theme-invariant locker scene and equipment shelf values. */
+  --shop-scene-dim: #060a124d;
+  --shop-floor-fade-mid: #060a1280;
+  --shop-rail-top: #e0e5f0;
+  --shop-rail-bottom: #59667a;
+  --shop-rail-shadow: #00000080;
+  --shop-plank-top: #33425c;
+  --shop-plank-bottom: #121a29;
+  --shop-plank-shadow: #00000080;
+  --shop-spotlight-start: #c7ff2e2e;
+  --cart-scrim: #050a12a6;
+  --cart-shadow: #00000066;
+  --radius-product-gallery: 28px;
+  --radius-product-gallery-mobile: 22px;
 
   --type-en-display-size: 72px;
   --type-en-display-line: 1.04;
@@ -147,6 +181,16 @@
   --glass-stroke: #0a12201a;
   --status-live: #e0353b;
   --scrim-strong: #060a12e0;
+  --media-surface: #060a12;
+  --media-text: #eef3ff;
+  --media-text-muted: #8b97ae;
+  --media-scrim-strong: #060a12e6;
+  --media-scrim-mid: #060a128a;
+  --media-scrim-mobile-strong: #060a12f2;
+  --media-scrim-mobile-mid: #060a1291;
+  --media-scrim-clear: #060a1200;
+  --coach-scrim-strong: #060a12eb;
+  --coach-scrim-mid: #060a1233;
 }
 
 /* Fixed Night-palette surface for content over the always-dark hero media in both themes. */
@@ -165,6 +209,16 @@
   --accent-glow: #c8ff2e38;
   --glass-fill: #0c13229e;
   --glass-stroke: #ffffff1a;
+  --media-surface: #060a12;
+  --media-text: #eef3ff;
+  --media-text-muted: #8b97ae;
+  --media-scrim-strong: #060a12e6;
+  --media-scrim-mid: #060a128a;
+  --media-scrim-mobile-strong: #060a12f2;
+  --media-scrim-mobile-mid: #060a1291;
+  --media-scrim-clear: #060a1200;
+  --coach-scrim-strong: #060a12eb;
+  --coach-scrim-mid: #060a1233;
 }
 
 html {

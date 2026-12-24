@@ -1,0 +1,332 @@
+/* Full-bleed surface with an inset content column, like the Desktop frame. */
+.section {
+  inline-size: 100%;
+  background: var(--bg-surface);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  max-inline-size: 1344px;
+  margin-inline: auto;
+  padding: 110px 64px;
+}
+
+/* ---------- Heading ---------- */
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.label,
+.title {
+  margin: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-accent);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+  background: var(--accent-default);
+}
+
+.title {
+  color: var(--text-primary);
+  font: 600 var(--type-en-h1-size) / var(--type-en-h1-line) var(--font-en-display);
+  letter-spacing: var(--type-en-h1-tracking);
+}
+
+/* ---------- Values row ---------- */
+.values {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  inline-size: 100%;
+  max-inline-size: 1216px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex: 0 0 220px;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  min-inline-size: 0;
+  block-size: 440px;
+  padding: 28px;
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+  background: var(--bg-page);
+  overflow: clip;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+}
+
+.card[data-open='true'] {
+  flex: 1 0 0;
+  border-color: var(--accent-default);
+  background: var(--bg-raised);
+}
+
+.card[data-open='false'] {
+  cursor: pointer;
+}
+
+.toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent-default);
+  outline-offset: 2px;
+}
+
+/* Lime gradient captured only on the Open=1 expanded card (Value / 1); clipped by the card. */
+.beam {
+  display: none;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -120px;
+  inline-size: 52px;
+  block-size: 300px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #c7ff2e52, #c7ff2e00);
+}
+
+.card[data-value='0'][data-open='true'] .beam {
+  display: block;
+}
+
+/* ---------- Card content ---------- */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.number {
+  order: -1;
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  white-space: pre;
+}
+
+.card[data-open='true'] .number {
+  color: var(--text-accent);
+}
+
+.valueTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font: 500 20px / 1.3 var(--font-en-display);
+  letter-spacing: var(--type-en-h3-tracking);
+  text-transform: uppercase;
+}
+
+.card[data-open='true'] .valueTitle {
+  font-size: var(--type-en-h2-size);
+  line-height: var(--type-en-h2-line);
+  letter-spacing: var(--type-en-h2-tracking);
+}
+
+.valueBody {
+  margin: 0;
+  max-inline-size: 450px;
+  color: var(--text-muted);
+  font: 400 var(--type-en-body-size) / var(--type-en-body-line) var(--font-en-body);
+}
+
+/* Collapsed desktop cards keep the description's space but hide it, as captured. */
+.card[data-open='false'] .valueBody {
+  max-inline-size: 164px;
+  opacity: 0;
+}
+
+/* ---------- RTL typography ---------- */
+:global(html[dir='rtl']) .label {
+  font-family: var(--font-ar);
+  font-weight: 500;
+  font-size: var(--type-ar-label-size);
+  line-height: var(--type-ar-label-line);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .title {
+  font-family: var(--font-ar);
+  font-weight: 600;
+  font-size: var(--type-ar-h1-size);
+  line-height: var(--type-ar-h1-line);
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .number {
+  font-family: var(--font-en-label);
+}
+
+:global(html[dir='rtl']) .valueTitle {
+  font-family: var(--font-ar);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .card[data-open='true'] .valueTitle {
+  font-size: 30px;
+  line-height: 1.46;
+}
+
+:global(html[dir='rtl']) .valueBody {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-size);
+  line-height: var(--type-ar-body-line);
+}
+
+/* ---------- Tablet and mobile: accordion ---------- */
+@media (max-width: 1199px) {
+  .inner {
+    gap: 16px;
+    padding: 56px 24px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 1.18;
+    letter-spacing: -0.008em;
+  }
+
+  .values {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    flex: 0 0 auto;
+    gap: 10px;
+    inline-size: 100%;
+    block-size: auto;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .beam,
+  .card[data-value='0'][data-open='true'] .beam {
+    display: none;
+  }
+
+  /* Title at the inline-start, counter at the inline-end. */
+  .head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .number {
+    order: 0;
+    flex: 0 0 auto;
+  }
+
+  .valueTitle {
+    font-size: 17px;
+  }
+
+  .card[data-open='true'] .valueTitle {
+    font-size: var(--type-en-mobile-h2-size);
+    line-height: var(--type-en-mobile-h2-line);
+    letter-spacing: var(--type-en-mobile-h2-tracking);
+  }
+
+  .card[data-open='false'] .valueBody {
+    display: none;
+  }
+
+  .valueBody {
+    max-inline-size: none;
+  }
+
+  :global(html[dir='rtl']) .title {
+    font-family: var(--font-ar);
+    font-size: var(--type-ar-mobile-h1-size);
+    line-height: var(--type-ar-mobile-h1-line);
+    letter-spacing: 0;
+  }
+
+  :global(html[dir='rtl']) .valueTitle {
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  :global(html[dir='rtl']) .card[data-open='true'] .valueTitle {
+    font-size: 22px;
+    line-height: 1.24;
+    letter-spacing: 0;
+  }
+}
+
+/* Tablet adaptation derived from the Desktop and Mobile references. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .inner {
+    padding: 72px 40px;
+  }
+
+  .title {
+    font-size: 38px;
+    line-height: 1.14;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .valueTitle {
+    font-size: 19px;
+  }
+
+  .card[data-open='true'] .valueTitle {
+    font-size: 26px;
+  }
+
+  :global(html[dir='rtl']) .title {
+    font-size: 34px;
+    line-height: 1.42;
+  }
+
+  :global(html[dir='rtl']) .valueTitle {
+    font-size: 19px;
+  }
+
+  :global(html[dir='rtl']) .card[data-open='true'] .valueTitle {
+    font-size: 26px;
+  }
+}

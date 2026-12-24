@@ -1,0 +1,135 @@
+.section { display: flex; flex-direction: column; gap: 48px; padding: 120px 64px; overflow: hidden; background: var(--bg-page); }
+.header { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; max-width: 1344px; width: 100%; margin-inline: auto; }
+.heading { max-width: 600px; }
+.label { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; color: var(--text-accent); font: 500 12px/1.4 var(--font-en-label); letter-spacing: .08em; }
+.label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-default); }
+.heading h2 { margin: 0; color: var(--text-primary); font: 600 52px/1.1 var(--font-en-display); letter-spacing: -1.5px; }
+.subtitle { margin: 18px 0 0; color: var(--text-muted); font: 400 19px/1.6 var(--font-en-body); }
+.controls { display: flex; flex-direction: column; gap: 16px; align-items: flex-end; }
+.control { min-width: 0; margin: 0; padding: 0; border: 0; }
+.control legend { margin: 0 0 8px; margin-inline-start: 4px; color: var(--text-muted); font: 500 12px/1.4 var(--font-en-label); }
+.segment { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); }
+.segment button { padding: 10px 16px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); font: 500 14px/1.55 var(--font-en-body); white-space: nowrap; cursor: pointer; }
+.segment button[aria-pressed='true'] { background: var(--accent-default); color: var(--accent-on); }
+.segment button:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 2px; }
+.track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 1344px; margin-inline: auto; }
+.ticket { display: flex; min-width: 0; min-height: 719px; flex-direction: column; overflow: clip; border: 1px solid var(--border-default); border-radius: 24px; background: var(--bg-surface); }
+.pro { z-index: 1; border: 1.5px solid var(--accent-default); background: var(--bg-raised); box-shadow: 0 20px 60px var(--accent-glow); }
+.stub { display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 24px; }
+.topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 44px; }
+.topline h3 { margin: 0; color: var(--text-primary); font: 500 22px/1.3 var(--font-en-display); letter-spacing: -.5px; }
+.badge { display: block; margin-top: 4px; color: var(--text-muted); font: 500 12px/1.4 var(--font-en-label); letter-spacing: .08em; }
+.recommended { padding: 7px 12px; border-radius: var(--radius-chip); background: var(--accent-default); color: var(--accent-on); font: 500 12px/1.5 var(--font-en-label); white-space: nowrap; }
+.priceRow { display: flex; align-items: baseline; gap: 10px; min-height: 48px; }
+.price { color: var(--text-primary); font: 500 48px/1 var(--font-en-display); letter-spacing: -1%; white-space: nowrap; }
+.price span { font-family: var(--font-currency); font-weight: 700; }
+.total { color: var(--text-muted); font: 400 14px/1.55 var(--font-en-body); }
+.formula { margin: 0; color: var(--text-accent); font: 700 12px/1.55 var(--font-currency); }
+.description { min-height: 44px; margin: 0; color: var(--text-muted); font: 400 14px/1.55 var(--font-en-body); }
+.perforation { position: relative; flex: 0 0 24px; display: flex; align-items: center; }
+.perforation span { width: calc(100% - 40px); margin-inline: 20px; border-top: 1px dashed var(--border-strong); }
+.perforation i { position: absolute; top: 0; width: 24px; height: 24px; border: 1px solid var(--border-default); border-radius: 50%; background: var(--bg-page); }
+.perforation i:first-of-type { inset-inline-start: -12px; }
+.perforation i:last-of-type { inset-inline-end: -12px; }
+.details { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 0 28px 28px; }
+.featuresLabel { margin: 0; color: var(--text-muted); font: 500 12px/1.4 var(--font-en-label); letter-spacing: .08em; }
+.details ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.details li { display: flex; align-items: flex-start; gap: 10px; color: var(--text-primary); font: 400 14px/1.55 var(--font-en-body); }
+.details li > span { flex: 0 0 20px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 10px; background: var(--accent-glow); color: var(--text-accent); font: 500 12px/1 var(--font-en-label); }
+.bottom { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; margin-top: auto; padding-top: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-chip); color: var(--text-primary); font: 500 11px/1.4 var(--font-en-label); }
+.bottom a { justify-content: center; min-height: 54px; width: 100%; }
+.dots { display: none; }
+
+/* RTL mirrors the EN layout: the reading start is the physical right, so
+   `end`/`flex-end`/`row-reverse` (which resolve to the physical left under
+   dir="rtl") must not be used for content alignment. */
+:global(html[dir='rtl']) .section { align-items: flex-start; }
+:global(html[dir='rtl']) .header { flex-direction: row; }
+:global(html[dir='rtl']) .heading { text-align: start; }
+:global(html[dir='rtl']) .label { justify-content: flex-start; font-family: var(--font-ar); font-size: 12px; line-height: 1.5; letter-spacing: 0; }
+:global(html[dir='rtl']) .heading h2 { font: 600 42px/1.42 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .subtitle { font: 400 17px/1.8 var(--font-ar); }
+/* In RTL the column's start side is the physical right, so `flex-start`
+   right-aligns both segments with the heading side like the EN reference. */
+:global(html[dir='rtl']) .controls { align-items: flex-start; }
+:global(html[dir='rtl']) .control { text-align: start; }
+:global(html[dir='rtl']) .control legend { font: 500 12px/1.5 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .segment { flex-direction: row; }
+:global(html[dir='rtl']) .segment button { font-family: var(--font-en-body); }
+:global(html[dir='rtl']) .track { direction: rtl; }
+:global(html[dir='rtl']) .topline, :global(html[dir='rtl']) .priceRow { flex-direction: row; }
+:global(html[dir='rtl']) .topline > div, :global(html[dir='rtl']) .description, :global(html[dir='rtl']) .details { text-align: start; }
+:global(html[dir='rtl']) .topline h3 { font: 500 20px/1.5 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .badge { font: 500 12px/1.5 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .recommended { font: 500 12px/1.5 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .price { font: 700 48px/1 var(--font-currency); letter-spacing: -1px; }
+:global(html[dir='rtl']) .total { font: 400 13px/1.75 var(--font-ar); }
+:global(html[dir='rtl']) .formula { font: 700 14px/1.55 var(--font-currency); }
+:global(html[dir='rtl']) .description { font: 400 13px/1.75 var(--font-ar); }
+:global(html[dir='rtl']) .featuresLabel { font: 500 12px/1.5 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .details li { flex-direction: row; font: 400 13px/1.75 var(--font-ar); }
+:global(html[dir='rtl']) .chips span { font: 500 12px/1.5 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .bottom a { font-family: var(--font-ar); }
+
+@media (max-width: 1199px) {
+  .section { gap: 32px; padding: 96px 40px; }
+  .header { align-items: flex-start; flex-direction: column; gap: 28px; }
+  .heading { width: 100%; }
+  .controls { align-items: flex-start; width: 100%; }
+  .control, .segment { width: 100%; }
+  .segment button { flex: 1 1 0; padding-inline: 8px; }
+  .track { display: flex; gap: 14px; margin-inline: -40px; padding: 8px 40px; width: calc(100% + 80px); overflow-x: auto; overflow-y: clip; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .ticket { flex: 0 0 min(310px, calc(100vw - 48px)); min-height: 0; scroll-snap-align: start; }
+  .ticket[data-plan='pro'] { order: -1; }
+  .stub { gap: 10px; padding: 22px 22px 18px; }
+  .topline h3 { font-size: 22px; }
+  .priceRow { min-height: 38px; }
+  .price { font-size: 38px; }
+  .description { min-height: 0; }
+  .perforation { flex-basis: 20px; }
+  .perforation i { width: 20px; height: 20px; }
+  .perforation i:first-of-type { inset-inline-start: -10px; }
+  .perforation i:last-of-type { inset-inline-end: -10px; }
+  .details { gap: 10px; padding: 0 22px 22px; }
+  .details li { font-size: 13px; }
+  .bottom { padding-top: 8px; }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 8px; }
+  .dots span { width: 8px; height: 8px; border-radius: 8px; background: var(--border-strong); }
+  .dots .activeDot { width: 24px; background: var(--accent-default); }
+  :global(html[dir='rtl']) .header { flex-direction: column; }
+  :global(html[dir='rtl']) .controls { align-items: flex-start; }
+  :global(html[dir='rtl']) .segment button { font-size: 12px; }
+  :global(html[dir='rtl']) .ticket[data-plan='pro'] { order: -1; }
+  :global(html[dir='rtl']) .topline h3 { font-size: 20px; }
+  :global(html[dir='rtl']) .price { font-size: 38px; }
+  :global(html[dir='rtl']) .formula { font-size: 12px; }
+  :global(html[dir='rtl']) .details li { font: 400 13px/1.75 var(--font-ar); }
+}
+
+@media (max-width: 600px) {
+  .section { gap: 20px; padding: 56px 0; }
+  .header { gap: 20px; }
+  .heading { width: 100%; padding-inline: 24px; }
+  .label { margin-bottom: 12px; }
+  .heading h2 { font-size: 28px; line-height: 1.18; letter-spacing: -.8px; }
+  .subtitle { margin-top: 12px; font-size: 16px; line-height: 1.6; }
+  .controls { gap: 16px; padding-inline: 24px; }
+  .control legend { margin-bottom: 6px; }
+  .segment { gap: 2px; padding: 4px; }
+  .segment button { padding: 9px 5px; font-size: 12px; font-weight: 400; }
+  .track { margin-inline: 0; padding-inline: 24px; width: 100%; }
+  .ticket { flex-basis: 310px; border-radius: 22px; }
+  .ticket[data-plan='pro'] { order: -1; }
+  .topline h3 { font-size: 22px; }
+  .details li { font-size: 13px; }
+  .chips span { font-size: 10px; }
+  :global(html[dir='rtl']) .heading h2 { font-size: 25px; line-height: 1.45; }
+  :global(html[dir='rtl']) .subtitle { font-size: 15px; }
+  :global(html[dir='rtl']) .topline h3 { font-size: 20px; }
+  :global(html[dir='rtl']) .details li { font-family: var(--font-ar); }
+}
+
+@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }

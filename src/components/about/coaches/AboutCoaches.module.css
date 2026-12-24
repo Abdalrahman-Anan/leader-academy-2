@@ -1,0 +1,354 @@
+.section {
+  inline-size: 100%;
+  background: var(--bg-page);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-inline-size: 1344px;
+  margin-inline: auto;
+  padding-block: 110px;
+  padding-inline: 64px;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.headingText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.label,
+.title {
+  margin: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-accent);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line)
+    var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  background: var(--accent-default);
+}
+
+.title {
+  color: var(--text-primary);
+  font: 600 var(--type-en-h1-size) / var(--type-en-h1-line)
+    var(--font-en-display);
+  letter-spacing: var(--type-en-h1-tracking);
+}
+
+.cards {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  min-block-size: 420px;
+}
+
+.coachCards {
+  display: flex;
+  flex: 0 0 948px;
+  gap: 24px;
+}
+
+.intro {
+  display: flex;
+  flex: 1 1 244px;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  min-inline-size: 0;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-default);
+  color: var(--accent-on);
+}
+
+.intro h3,
+.intro p {
+  max-inline-size: 180px;
+  margin: 0;
+}
+
+.intro h3 {
+  font: 500 36px / 1.16 var(--font-en-display);
+  letter-spacing: -0.36px;
+}
+
+.intro p {
+  font: 400 16px / 1.6 var(--font-en-body);
+}
+
+.coach {
+  position: relative;
+  flex: 0 0 300px;
+  min-inline-size: 0;
+  min-block-size: 420px;
+  overflow: clip;
+  border-radius: var(--radius-lg);
+  background: var(--media-surface);
+}
+
+.photo,
+.gradient {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.photo {
+  object-fit: cover;
+}
+.gradient {
+  background: linear-gradient(
+    to top,
+    var(--coach-scrim-strong),
+    var(--coach-scrim-mid) 45%,
+    var(--media-scrim-clear)
+  );
+}
+
+.coachTitle {
+  position: absolute;
+  inset-block-end: 24px;
+  inset-inline-start: 24px;
+  margin: 0;
+  color: var(--media-text);
+  font: 500 22px / 1.3 var(--font-en-display);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.desktopLink {
+  align-self: flex-end;
+}
+.mobileLink {
+  display: none;
+}
+
+:global(html[dir="rtl"]) .headingText {
+  align-items: flex-start;
+  text-align: start;
+}
+:global(html[dir="rtl"]) .label {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+  align-self: auto;
+}
+:global(html[dir="rtl"]) .title {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-h1-size);
+  line-height: var(--type-ar-h1-line);
+  letter-spacing: 0;
+}
+:global(html[dir="rtl"]) .intro {
+  align-items: flex-start;
+  text-align: start;
+}
+:global(html[dir="rtl"]) .intro h3,
+:global(html[dir="rtl"]) .intro p {
+  inline-size: 100%;
+  text-align: start;
+}
+:global(html[dir="rtl"]) .intro h3 {
+  font: 600 30px / 1.46 var(--font-ar);
+  letter-spacing: 0;
+}
+:global(html[dir="rtl"]) .intro p {
+  font: 400 15px / 1.8 var(--font-ar);
+}
+:global(html[dir="rtl"]) .coachTitle {
+  inset-inline-start: auto;
+  inset-inline-end: 24px;
+  font: 500 20px / 1.5 var(--font-ar);
+  letter-spacing: 0;
+}
+:global(html[dir="rtl"]) .cards,
+:global(html[dir="rtl"]) .coachCards {
+  direction: rtl;
+}
+
+@media (max-width: 1199px) {
+  .inner {
+    gap: 16px;
+    padding-block: 56px;
+    padding-inline: 24px;
+  }
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  :global(html[dir="rtl"]) .headingText {
+    inline-size: 100%;
+  }
+  .headingText {
+    gap: 12px;
+  }
+  .title {
+    font-size: var(--type-en-mobile-h1-size);
+    line-height: var(--type-en-mobile-h1-line);
+    letter-spacing: var(--type-en-mobile-h1-tracking);
+  }
+  .desktopLink {
+    display: none;
+  }
+  .cards {
+    flex-direction: column;
+    gap: 10px;
+    min-block-size: 0;
+  }
+  .coachCards {
+    flex: 0 0 auto;
+    gap: 10px;
+  }
+  .intro {
+    flex: 0 0 auto;
+    gap: 8px;
+    min-block-size: 119px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .intro h3,
+  .intro p {
+    max-inline-size: none;
+  }
+  .intro h3 {
+    font-size: 22px;
+    line-height: 1.24;
+    letter-spacing: -0.11px;
+  }
+  .intro p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .coach {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    min-block-size: 180px;
+    border-radius: 16px;
+  }
+  .coachTitle {
+    inset-block-end: 10px;
+    inset-inline-start: 10px;
+    inline-size: calc(100% - 20px);
+    font: 400 12px / 1.55 var(--font-en-body);
+    letter-spacing: 0;
+    white-space: normal;
+  }
+  .mobileLink {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-block-start: 0;
+  }
+  :global(html[dir="rtl"]) .heading {
+    inline-size: 100%;
+    text-align: start;
+    align-self: stretch;
+  }
+  :global(html[dir="rtl"]) .title {
+    font-size: var(--type-ar-mobile-h1-size);
+    line-height: var(--type-ar-mobile-h1-line);
+    letter-spacing: 0;
+  }
+  :global(html[dir="rtl"]) .intro {
+    align-items: flex-start;
+    min-block-size: 101px;
+  }
+  :global(html[dir="rtl"]) .intro h3,
+  :global(html[dir="rtl"]) .intro p {
+    inline-size: 100%;
+    text-align: start;
+  }
+  :global(html[dir="rtl"]) .intro h3 {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  :global(html[dir="rtl"]) .intro p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  :global(html[dir="rtl"]) .coachTitle {
+    inset-inline-start: auto;
+    inset-inline-end: 10px;
+    font-family: var(--font-ar);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  :global(html[dir="rtl"]) .cards {
+    direction: rtl;
+    inline-size: 100%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .inner {
+    padding-block: 72px;
+    padding-inline: 40px;
+  }
+  .heading {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .title {
+    font-size: 38px;
+    line-height: 1.14;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+  }
+  .intro {
+    min-block-size: 180px;
+  }
+  .coachCards {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .coach {
+    min-inline-size: 0;
+  }
+  .mobileLink {
+    align-self: flex-start;
+  }
+  :global(html[dir="rtl"]) .heading {
+    align-items: flex-end;
+  }
+  :global(html[dir="rtl"]) .title {
+    font-size: 34px;
+    line-height: 1.42;
+  }
+}
+
+@media (max-width: 768px) {
+  .coachCards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .coach {
+    min-inline-size: 0;
+  }
+}

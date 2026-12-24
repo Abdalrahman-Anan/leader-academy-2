@@ -1,0 +1,80 @@
+.dialog {
+  position: fixed;
+  inset-block: 0;
+  left: auto;
+  right: 0;
+  inline-size: min(460px, 100%);
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--glass-stroke);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  box-shadow: -16px 0 48px var(--cart-shadow);
+}
+
+.dialog::backdrop { background: var(--cart-scrim); }
+.panel { display: flex; flex-direction: column; block-size: 100%; }
+.grabber { display: none; }
+.header, .total { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.header { min-block-size: 103px; padding: 28px; border-block-end: 1px solid var(--glass-stroke); }
+.header h2 { margin: 0; font: 700 15px / 1 var(--font-en-body); }
+.close {
+  display: grid;
+  flex: 0 0 44px;
+  inline-size: 44px;
+  block-size: 44px;
+  place-items: center;
+  border: 1px solid var(--glass-stroke);
+  border-radius: 50%;
+  background: var(--glass-fill);
+  color: var(--text-primary);
+  font-size: 24px;
+  cursor: pointer;
+}
+.items { display: flex; flex: 1; min-block-size: 0; flex-direction: column; gap: 18px; overflow: auto; padding: 22px 28px; }
+.line { display: flex; align-items: flex-start; gap: 16px; padding-block-end: 18px; border-block-end: 1px solid var(--glass-stroke); }
+.line > img { flex: 0 0 92px; inline-size: 92px; block-size: 100px; object-fit: cover; border: 1px solid var(--glass-stroke); border-radius: 14px; background: var(--bg-page); }
+.lineInfo { display: flex; flex: 1; min-inline-size: 0; flex-direction: column; align-items: stretch; gap: 6px; }
+.lineInfo h3, .lineInfo p { margin: 0; text-align: start; }
+.lineInfo h3 { color: var(--text-muted); font: 400 15px / 1.55 var(--font-en-body); }
+.size { color: var(--text-accent); font: 500 12px / 1.4 var(--font-en-label); }
+.lineBottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper button, .stepper span { display: grid; min-inline-size: 30px; min-block-size: 30px; place-items: center; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text-primary); font: 500 14px / 1 var(--font-en-body); }
+.stepper button { cursor: pointer; }
+.stepper button:disabled { opacity: .55; cursor: default; }
+.price, .totalPrice { --price-size: 19px; }
+.remove { align-self: flex-start; padding: 0; border: 0; background: transparent; color: var(--text-muted); font: 400 12px / 1.4 var(--font-en-body); text-decoration: underline; cursor: pointer; }
+.summary { display: flex; flex-direction: column; gap: 14px; padding: 22px 28px 34px; border-block-start: 1px solid var(--glass-stroke); }
+.total { color: var(--text-muted); font: 400 15px / 1.55 var(--font-en-body); }
+.summary p, .empty p { margin: 0; color: var(--text-muted); font: 400 14px / 1.55 var(--font-en-body); }
+.empty { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.empty p { font-size: 16px; }
+.dialog :is(button, a):focus-visible { outline: 2px solid var(--accent-default); outline-offset: 3px; }
+:global(html[dir='rtl']) .header h2,
+:global(html[dir='rtl']) .lineInfo h3,
+:global(html[dir='rtl']) .size,
+:global(html[dir='rtl']) .total,
+:global(html[dir='rtl']) .summary p,
+:global(html[dir='rtl']) .empty p { font-family: var(--font-ar); text-align: start; }
+
+@media (min-width: 768px) and (max-width: 900px) and (orientation: portrait) {
+  .dialog { inset-block: auto 0; left: 0; right: 0; inline-size: 100%; block-size: 65dvh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+}
+@media (max-width: 767px) {
+  .dialog { inset-block: auto 0; left: 0; right: 0; inline-size: 100%; block-size: min(600px, 90dvh); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .grabber { display: grid; flex: 0 0 19px; place-items: center; }
+  .grabber::before { content: ''; inline-size: 40px; block-size: 5px; border-radius: 3px; background: var(--accent-on); }
+  .header { min-block-size: 65px; padding: 10px 24px; }
+  .close { flex-basis: 40px; inline-size: 40px; block-size: 40px; }
+  .items { gap: 16px; padding: 16px 24px; }
+  .line { gap: 14px; padding-block-end: 16px; }
+  .line > img { flex-basis: 80px; inline-size: 80px; block-size: 88px; border-radius: 12px; }
+  .lineInfo h3 { color: var(--text-primary); }
+  .size { opacity: .7; }
+  .summary { gap: 12px; padding: 16px 24px calc(34px + env(safe-area-inset-bottom)); }
+  .summary .continue { display: none; }
+}

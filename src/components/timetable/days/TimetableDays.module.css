@@ -1,0 +1,169 @@
+.strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 64px 32px;
+}
+
+.day,
+.dayActive {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 87px;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  padding: 16px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+.day {
+  cursor: pointer;
+}
+
+.dayActive {
+  border-color: var(--accent-default);
+  color: var(--accent-on);
+  background: var(--accent-default);
+}
+
+.dayName {
+  z-index: 1;
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.date {
+  z-index: 1;
+  color: var(--text-primary);
+  font: 500 30px / 1 var(--font-en-display);
+  letter-spacing: -0.01em;
+  transition: opacity 0.7s var(--motion-easing);
+}
+
+.dayActive .dayName,
+.dayActive .date {
+  color: var(--accent-on);
+}
+
+.hiddenDate {
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.55, 0, 0.9, 0.5);
+}
+
+.seam,
+.seamActive {
+  position: absolute;
+  inset-block-start: calc(50% + 8px);
+  inset-inline: -1px;
+  block-size: 1px;
+  background: #00000059;
+  transform: translateY(-50%);
+}
+
+.seamActive {
+  background: #00000026;
+}
+
+.day:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+:global(html[dir='rtl']) .strip {
+  justify-content: flex-end;
+}
+
+:global(html[dir='rtl']) .dayName {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .strip {
+    gap: 8px;
+    padding-inline: clamp(32px, 5vw, 48px);
+  }
+
+  .day,
+  .dayActive {
+    min-block-size: 68px;
+    gap: 5px;
+    padding: 10px 6px;
+    border-radius: 12px;
+  }
+
+  .date {
+    font-size: clamp(23px, 2.5vw, 28px);
+  }
+
+  .dayName {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .strip,
+  .mobileStrip {
+    display: flex;
+    gap: 5px;
+    inline-size: 100%;
+    padding: 0;
+  }
+
+  .strip {
+    display: none;
+  }
+
+  .mobileStrip {
+    display: flex;
+  }
+
+  .day,
+  .dayActive {
+    min-inline-size: 0;
+    min-block-size: 56px;
+    flex-basis: 0;
+    gap: 3px;
+    padding: 10px 2px;
+    border-radius: 10px;
+  }
+
+  .dayName {
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+  }
+
+  .date {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  :global(html[dir='rtl']) .dayName {
+    font: 500 9px / 1.5 var(--font-ar);
+  }
+}
+
+@media (min-width: 768px) {
+  .mobileStrip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date {
+    transition: none;
+  }
+}

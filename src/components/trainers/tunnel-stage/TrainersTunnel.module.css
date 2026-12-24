@@ -1,0 +1,429 @@
+.section {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 1344px;
+  margin-inline: auto;
+  background: var(--bg-page);
+}
+
+.stage {
+  position: relative;
+  inline-size: 100%;
+  block-size: 760px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #060a12;
+}
+
+.scene,
+.dim,
+.scrim,
+.hud,
+.spotlight {
+  position: absolute;
+  pointer-events: none;
+}
+
+.scene {
+  z-index: 0;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.dim { z-index: 1; inset: 0; background: #060a1259; }
+
+.scrim {
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 800px;
+  background: linear-gradient(90deg, #060a12f2 0%, #060a1291 50%, #060a1200 100%);
+}
+
+.hud {
+  z-index: 2;
+  inset: 28px;
+  inline-size: calc(100% - 56px);
+  block-size: calc(100% - 56px);
+  max-inline-size: none;
+}
+
+.spotlight {
+  z-index: 2;
+  left: 51.34%;
+  inset-block-end: 30px;
+  inline-size: 520px;
+  block-size: 80px;
+  max-inline-size: none;
+}
+
+.cards { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+
+.card {
+  position: absolute;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: transparent;
+  text-align: start;
+  cursor: default;
+  transition: opacity 0.75s var(--motion-easing), transform 0.75s var(--motion-easing), border-color 0.75s var(--motion-easing);
+}
+
+.cardImage,
+.cardFade {
+  position: absolute;
+  inset: -1px;
+  inline-size: calc(100% + 2px);
+  block-size: calc(100% + 2px);
+  max-inline-size: none;
+}
+
+.cardImage { object-fit: cover; }
+.cardFade { background: linear-gradient(0deg, #060a12e6 0%, #060a121a 50%, #060a1200 100%); }
+
+.cardName {
+  position: absolute;
+  inset-inline: 20px;
+  inset-block-end: 24px;
+  color: var(--text-primary);
+  font: 500 15px / 1.3 var(--font-en-display);
+  letter-spacing: -0.5px;
+  text-align: start;
+}
+
+.activeCard {
+  inset-block-start: 130px;
+  z-index: 3;
+  inline-size: 340px;
+  block-size: 500px;
+  border: 1.5px solid var(--accent-default);
+  border-radius: 22px;
+  box-shadow: 0 24px 40px var(--accent-glow);
+}
+
+.activeCard .cardName { inset-inline: 30px; inset-block-end: 24px; font-size: 20px; }
+
+.inactiveCard {
+  z-index: 2;
+  inset-block-start: 270px;
+  inline-size: 220px;
+  block-size: 300px;
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  opacity: 0.55;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.inactiveCard:hover { opacity: 0.8; }
+:global(html[dir="ltr"]) .left { left: 640px; }
+:global(html[dir="ltr"]) .right { left: 1100px; }
+:global(html[dir="ltr"]) .center { left: calc(100% - 564px); }
+:global(html[dir="rtl"]) .left { left: 24px; }
+:global(html[dir="rtl"]) .right { left: 484px; }
+:global(html[dir="rtl"]) .center { left: 224px; }
+
+.inactiveCard:focus-visible,
+.arrow:focus-visible,
+.dot:focus-visible,
+.activeDot:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 4px;
+}
+
+:global(html[dir="rtl"]) .scrim {
+  left: auto;
+  right: 0;
+  background: linear-gradient(270deg, #060a12f2 0%, #060a1291 50%, #060a1200 100%);
+}
+:global(html[dir="rtl"]) .spotlight { left: 9.97%; }
+:global(html[dir="rtl"]) .cardName {
+  font-family: var(--font-ar);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: start;
+}
+
+.details {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 150px;
+  inset-inline-start: 64px;
+  display: flex;
+  inline-size: 460px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 32px;
+  border: 1px solid var(--glass-stroke);
+  border-radius: 24px;
+  background: var(--glass-fill);
+  backdrop-filter: blur(12px);
+  animation: detail-in 0.75s var(--motion-easing) both;
+}
+
+.index,
+.role,
+.factLabel,
+.factValue { inline-size: 100%; margin: 0; }
+.index {
+  color: var(--text-accent);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+}
+.role {
+  color: var(--text-primary);
+  font: 500 var(--type-en-h2-size) / var(--type-en-h2-line) var(--font-en-display);
+  letter-spacing: var(--type-en-h2-tracking);
+}
+.facts { display: flex; inline-size: 100%; flex-direction: column; }
+.fact {
+  display: flex;
+  inline-size: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--border-default);
+}
+.factLabel {
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+}
+.factValue {
+  color: var(--text-primary);
+  font: 400 var(--type-en-body-large-size) / var(--type-en-body-large-line) var(--font-en-body);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font: 400 var(--type-en-body-small-size) / var(--type-en-body-small-line) var(--font-en-body);
+  white-space: nowrap;
+}
+.chipDot { inline-size: 6px; block-size: 6px; max-inline-size: none; }
+
+:global(html[dir="rtl"]) .details {
+  inset-inline-start: auto;
+  inset-inline-end: auto;
+  left: auto;
+  right: 64px;
+  align-items: flex-start;
+  text-align: start;
+}
+:global(html[dir="rtl"]) .index { text-align: start; }
+:global(html[dir="rtl"]) .role {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-h2-size);
+  line-height: var(--type-ar-h2-line);
+  letter-spacing: 0;
+}
+:global(html[dir="rtl"]) .fact { align-items: flex-start; }
+:global(html[dir="rtl"]) .factLabel {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-label-size);
+  line-height: var(--type-ar-label-line);
+  letter-spacing: 0;
+}
+:global(html[dir="rtl"]) .factValue {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-large-size);
+  line-height: var(--type-ar-body-large-line);
+}
+:global(html[dir="rtl"]) .chip {
+  flex-direction: row-reverse;
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-small-size);
+  line-height: var(--type-ar-body-small-line);
+}
+
+.selector {
+  position: absolute;
+  z-index: 5;
+  inset-block-end: 64px;
+  inset-inline-start: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.arrow {
+  display: grid;
+  flex: 0 0 52px;
+  inline-size: 52px;
+  block-size: 52px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.arrowImage { inline-size: 52px; block-size: 52px; max-inline-size: none; }
+.dots { display: flex; align-items: center; gap: 12px; }
+.dot,
+.activeDot {
+  inline-size: 8px;
+  block-size: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: inline-size 0.75s var(--motion-easing), background-color 0.25s ease;
+}
+.activeDot { inline-size: 28px; background: var(--accent-default); }
+:global(html[dir="rtl"]) .selector {
+  inset-inline-start: auto;
+  inset-inline-end: auto;
+  left: auto;
+  right: 64px;
+}
+:global(html[dir="rtl"]) .arrowImage { transform: scaleX(-1); }
+
+@keyframes detail-in {
+  from { opacity: 0.65; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .stage { block-size: 520px; }
+  .scene { block-size: 520px; object-position: center; }
+  .dim { block-size: 520px; }
+  .scrim,
+  .hud,
+  .spotlight { display: none; }
+  .activeCard { inset-block-start: 52px; inline-size: 260px; block-size: 390px; }
+  .inactiveCard { inset-block-start: 190px; inline-size: 150px; block-size: 220px; }
+  :global(html[dir="ltr"]) .left,
+  :global(html[dir="rtl"]) .left { left: calc(50% - 330px); }
+  :global(html[dir="ltr"]) .right,
+  :global(html[dir="rtl"]) .right { left: calc(50% + 180px); }
+  :global(html[dir="ltr"]) .center,
+  :global(html[dir="rtl"]) .center { left: calc(50% - 130px); }
+  .details {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    inline-size: calc(100% - 64px);
+    max-inline-size: 680px;
+    margin: 24px auto 0;
+  }
+  :global(html[dir="rtl"]) .details { inset: auto; left: auto; right: auto; }
+  .selector {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    justify-content: center;
+    margin: 24px auto 32px;
+  }
+  :global(html[dir="rtl"]) .selector { inset: auto; left: auto; right: auto; }
+}
+
+@media (max-width: 767px) {
+  .stage { block-size: 520px; }
+  .scene { left: -267px; inline-size: 924px; block-size: 520px; }
+  .scrim,
+  .hud,
+  .spotlight { display: none; }
+  .activeCard {
+    inset-block-start: 60px;
+    inline-size: 220px;
+    block-size: 320px;
+    border-radius: 18px;
+  }
+  .inactiveCard {
+    inset-block-start: 200px;
+    inline-size: 120px;
+    block-size: 170px;
+    border-radius: 18px;
+    opacity: 0.5;
+  }
+  :global(html[dir="ltr"]) .left,
+  :global(html[dir="rtl"]) .left { left: 12px; }
+  :global(html[dir="ltr"]) .right,
+  :global(html[dir="rtl"]) .right { left: 258px; }
+  :global(html[dir="ltr"]) .center,
+  :global(html[dir="rtl"]) .center { left: 85px; }
+  .cardName {
+    inset-inline: 8px;
+    inset-block-end: 12px;
+    font: 400 12px / 1.6 var(--font-en-body);
+    letter-spacing: 0;
+  }
+  .activeCard .cardName { inset-inline: 14px; inset-block-end: 14px; font-size: 16px; }
+  :global(html[dir="rtl"]) .cardName { font-family: var(--font-ar); text-align: start; }
+
+  .selector {
+    inset-block-end: 24px;
+    inset-inline-start: 50%;
+    left: 50%;
+    right: auto;
+    gap: 12px;
+    transform: translateX(-50%);
+  }
+  .arrow { flex-basis: 46px; inline-size: 46px; block-size: 46px; }
+  .arrowImage { inline-size: 46px; block-size: 46px; }
+  .dots { gap: 12px; }
+  .dot,
+  .activeDot { flex: 0 0 auto; }
+  .activeDot { inline-size: 24px; }
+  :global(html[dir="rtl"]) .selector {
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(50%);
+  }
+
+  .details {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    display: flex;
+    inline-size: calc(100% - 48px);
+    max-inline-size: 460px;
+    flex-direction: column;
+    gap: 14px;
+    margin: 8px auto 56px;
+    padding: 22px;
+    border-color: var(--border-default);
+    border-radius: 20px;
+    background: var(--bg-surface);
+    backdrop-filter: none;
+  }
+  :global(html[dir="rtl"]) .details { inset: auto; }
+  .role { font-size: 22px; line-height: 1.24; letter-spacing: -0.5px; }
+  .fact { gap: 4px; padding-block-start: 12px; }
+  .factValue { font-size: var(--type-en-body-size); line-height: var(--type-en-body-line); }
+  .chip { align-self: flex-start; font-size: var(--type-en-body-small-size); }
+  :global(html[dir="rtl"]) .role {
+    font-size: var(--type-ar-mobile-h2-size);
+    line-height: var(--type-ar-mobile-h2-line);
+    letter-spacing: 0;
+  }
+  :global(html[dir="rtl"]) .factValue {
+    font-size: var(--type-ar-body-size);
+    line-height: var(--type-ar-body-line);
+  }
+  :global(html[dir="rtl"]) .chip { align-self: flex-start; }
+  :global(html[dir="rtl"]) .arrowImage { transform: scaleX(-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .dot,
+  .activeDot { transition: none; }
+  .details { animation: none; }
+}

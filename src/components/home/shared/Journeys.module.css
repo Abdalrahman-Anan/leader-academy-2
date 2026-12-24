@@ -11,6 +11,14 @@
   flex-direction: row-reverse;
 }
 
+.section[data-chapter="3"] {
+  min-block-size: 914px;
+}
+
+.section[data-chapter="4"] {
+  flex-direction: row-reverse;
+}
+
 /* ---------- Scene ---------- */
 .scene {
   position: relative;
@@ -36,6 +44,14 @@
 
 .section[data-chapter="2"] .story {
   --story-from: translateX(-140px);
+}
+
+.section[data-chapter="3"] .story {
+  --story-from: translateY(-150px);
+}
+
+.section[data-chapter="4"] .story {
+  --story-from: translateY(130px);
 }
 
 :global(html[dir="rtl"]) .section[data-chapter="2"] .story {
@@ -81,6 +97,9 @@
   background-image: url("/assets/figma/concept-2/journey-flood-a.svg");
 }
 
+.section[data-chapter="3"] .flood { background-image: url("/assets/figma/concept-2/journey-03-flood-a.svg"); }
+.section[data-chapter="4"] .flood { background-image: url("/assets/figma/concept-2/journey-04-flood-a.svg"); }
+
 .pitch {
   inset-block-start: 72%;
   inset-inline-start: 25%;
@@ -94,10 +113,18 @@
   background-image: url("/assets/figma/concept-2/journey-flood-b.svg");
 }
 
+.section[data-chapter="3"][data-shown="true"] .flood { background-image: url("/assets/figma/concept-2/journey-03-flood-b.svg"); }
+.section[data-chapter="4"][data-shown="true"] .flood { background-image: url("/assets/figma/concept-2/journey-04-flood-b.svg"); }
+
 .section[data-shown="true"] .pitch {
   inset-inline-start: -5%;
   background-image: url("/assets/figma/concept-2/journey-pitch-b.svg");
 }
+
+.section[data-chapter="3"] .pitch { background-image: url("/assets/figma/concept-2/journey-03-pitch-a.svg"); }
+.section[data-chapter="3"][data-shown="true"] .pitch { background-image: url("/assets/figma/concept-2/journey-03-pitch-b.svg"); }
+.section[data-chapter="4"] .pitch { background-image: url("/assets/figma/concept-2/journey-04-pitch-a.svg"); }
+.section[data-chapter="4"][data-shown="true"] .pitch { background-image: url("/assets/figma/concept-2/journey-04-pitch-b.svg"); }
 
 .fade {
   position: absolute;
@@ -114,13 +141,18 @@
   --fade-direction: to left;
 }
 
-:global(html[dir="rtl"]) .section[data-chapter="1"] .fade {
+.section[data-chapter="4"] .fade { --fade-direction: to left; }
+
+:global(html[dir="rtl"]) .section[data-chapter="1"] .fade,
+:global(html[dir="rtl"]) .section[data-chapter="3"] .fade {
   --fade-direction: to left;
 }
 
 :global(html[dir="rtl"]) .section[data-chapter="2"] .fade {
   --fade-direction: to right;
 }
+
+:global(html[dir="rtl"]) .section[data-chapter="4"] .fade { --fade-direction: to right; }
 
 .ticks {
   position: absolute;
@@ -158,6 +190,12 @@
   font-weight: 500;
 }
 
+.section[data-chapter="3"] .chapter strong,
+.section[data-chapter="4"] .chapter strong {
+  font: 500 28px/1 var(--font-en-display);
+  letter-spacing: -0.01em;
+}
+
 .chapter span {
   color: #8b97ae;
 }
@@ -181,7 +219,20 @@
   --track-progress: 50%;
 }
 
+.section[data-chapter="3"] .track span {
+  --track-progress: 67.3%;
+}
+
+.section[data-chapter="4"] .track span {
+  --track-progress: 100%;
+}
+
 .section[data-chapter="2"] .track {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+.section[data-chapter="4"] .track {
   inset-inline-start: 0;
   inset-inline-end: auto;
 }
@@ -586,9 +637,11 @@
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .section,
-  .section[data-chapter="2"] {
+  .section[data-chapter="2"],
+  .section[data-chapter="3"],
+  .section[data-chapter="4"] {
     flex-direction: column;
     min-block-size: 0;
   }
@@ -605,8 +658,12 @@
 
   .fade,
   .section[data-chapter="2"] .fade,
+  .section[data-chapter="3"] .fade,
+  .section[data-chapter="4"] .fade,
   :global(html[dir="rtl"]) .section[data-chapter="1"] .fade,
-  :global(html[dir="rtl"]) .section[data-chapter="2"] .fade {
+  :global(html[dir="rtl"]) .section[data-chapter="2"] .fade,
+  :global(html[dir="rtl"]) .section[data-chapter="3"] .fade,
+  :global(html[dir="rtl"]) .section[data-chapter="4"] .fade {
     background: linear-gradient(to top, var(--bg-page), #060a1200 65%);
   }
 
@@ -634,8 +691,18 @@
     --track-progress: 50%;
   }
 
+  .section[data-chapter="3"] .track span {
+    --track-progress: 75%;
+  }
+
+  .section[data-chapter="4"] .track span {
+    --track-progress: 100%;
+  }
+
   .content,
-  .section[data-chapter="2"] .content {
+  .section[data-chapter="2"] .content,
+  .section[data-chapter="3"] .content,
+  .section[data-chapter="4"] .content {
     flex: 0 0 auto;
     justify-content: flex-start;
     gap: 18px;
@@ -762,7 +829,7 @@
 }
 
 /* Tablet adaptation derived from the Desktop and Mobile references. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .scene {
     flex-basis: 380px;
     block-size: 380px;

@@ -2,12 +2,9 @@
   display: flex;
   inline-size: 100%;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-8);
-}
-
-.field[dir='rtl'] {
-  align-items: flex-end;
+  text-align: start;
 }
 
 .label {
@@ -83,8 +80,39 @@
   cursor: pointer;
 }
 
-.reveal img {
+.eye {
   display: block;
   inline-size: 20px;
   block-size: 20px;
+  background: var(--text-muted);
+  -webkit-mask: url('/assets/figma/concept-2/eye.svg') center / 20px 20px no-repeat;
+  mask: url('/assets/figma/concept-2/eye.svg') center / 20px 20px no-repeat;
+}
+
+.reveal:focus-visible {
+  outline: 2px solid var(--accent-default);
+  outline-offset: 2px;
+}
+
+.invalid {
+  border-color: var(--status-live);
+}
+
+.control.invalid:focus-within {
+  border-color: var(--status-live);
+  box-shadow: 0 0 0 4px #ff4d4d2e;
+}
+
+.error {
+  margin: 0;
+  color: var(--status-live);
+  font-family: var(--font-en-body);
+  font-size: var(--type-en-body-small-size);
+  line-height: var(--type-en-body-small-line);
+}
+
+.field[dir='rtl'] .error {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-small-size);
+  line-height: var(--type-ar-body-small-line);
 }

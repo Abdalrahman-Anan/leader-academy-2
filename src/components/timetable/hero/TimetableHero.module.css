@@ -1,0 +1,441 @@
+.hero {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 150px 64px 40px;
+}
+
+.label,
+.title {
+  inline-size: 100%;
+  margin: 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-accent);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: "";
+  flex: 0 0 8px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+  background: var(--accent-default);
+}
+
+.title {
+  color: var(--text-primary);
+  font: 600 var(--type-en-h1-size) / var(--type-en-h1-line) var(--font-en-display);
+  letter-spacing: var(--type-en-h1-tracking);
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  min-block-size: 50px;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+}
+
+.gender {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  direction: ltr;
+}
+
+.gender[data-locale='en'] {
+  inline-size: 188px;
+  block-size: 45px;
+}
+
+.gender[data-locale='ar'] {
+  inline-size: 167px;
+  block-size: 48px;
+  justify-content: flex-end;
+}
+
+.gender button {
+  min-block-size: 35px;
+  min-inline-size: 76px;
+  padding-inline: 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  background: transparent;
+  font: 700 var(--type-en-button-size) / var(--type-en-button-line) var(--font-en-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gender[data-locale='en'] button:last-child {
+  min-inline-size: 98px;
+}
+
+.gender button[dir='ar'] {
+  min-block-size: 38px;
+  min-inline-size: 78px;
+  font: 600 var(--type-ar-button-size) / var(--type-ar-button-line) var(--font-ar);
+}
+
+.gender[data-locale='ar'] button:first-child {
+  min-inline-size: 75px;
+}
+
+.gender .genderActive {
+  color: var(--accent-on);
+  background: var(--accent-default);
+}
+
+.ageControl {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.ageButton {
+  display: flex;
+  inline-size: 164px;
+  min-block-size: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 13px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  background: transparent;
+  font: 400 14px / 1.55 var(--font-en-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chevron {
+  color: var(--text-muted);
+  font: 400 14px / 1.55 var(--font-en-body);
+}
+
+.ageMenu {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  display: flex;
+  min-inline-size: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg-surface);
+}
+
+.ageOption,
+.ageOptionActive {
+  min-block-size: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text-primary);
+  background: transparent;
+  font: 400 14px / 1.4 var(--font-en-body);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ageOptionActive {
+  color: var(--text-accent);
+  background: var(--accent-glow);
+}
+
+.spacer {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.week {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.weekButton {
+  display: grid;
+  flex: 0 0 44px;
+  inline-size: 44px;
+  block-size: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.weekButton img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.weekButton picture {
+  display: block;
+  inline-size: 44px;
+  block-size: 44px;
+}
+
+.range {
+  color: var(--text-primary);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.weekButton:focus-visible,
+.gender button:focus-visible,
+.ageButton:focus-visible,
+.ageOption:focus-visible,
+.ageOptionActive:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+:global(html[dir='rtl']) .hero {
+  align-items: flex-end;
+}
+
+:global(html[dir='rtl']) .label {
+  flex-direction: row-reverse;
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .title {
+  font: 600 var(--type-ar-h1-size) / var(--type-ar-h1-line) var(--font-ar);
+  letter-spacing: 0;
+  text-align: start;
+}
+
+:global(html[dir='rtl']) .controls {
+  justify-content: flex-end;
+  min-block-size: 51px;
+}
+
+:global(html[dir='rtl']) .ageButton {
+  inline-size: 168px;
+  font: 400 13px / 1.75 var(--font-ar);
+}
+
+:global(html[dir='rtl']) .ageMenu,
+:global(html[dir='rtl']) .ageOption,
+:global(html[dir='rtl']) .ageOptionActive {
+  font-family: var(--font-ar);
+}
+
+:global(html[dir='rtl']) .range {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero {
+    gap: 24px;
+    padding-inline: clamp(32px, 5vw, 48px);
+  }
+
+  .title {
+    font-size: clamp(38px, 4.4vw, 48px);
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .week {
+    gap: 8px;
+  }
+
+  .weekButton {
+    flex-basis: 40px;
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .weekButton img {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .weekButton picture {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+
+@media (max-width: 899px) and (min-width: 768px) {
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .spacer {
+    display: none;
+  }
+
+  .week {
+    justify-content: space-between;
+    inline-size: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    gap: 16px;
+    padding: 136px 24px 16px;
+  }
+
+  .title {
+    font-size: 30px;
+    line-height: 1.12;
+    letter-spacing: -0.3px;
+    white-space: normal;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    gap: 16px 8px;
+  }
+
+  .gender[data-locale='ar'] {
+    block-size: 48px;
+  }
+
+  .ageButton {
+    min-block-size: 48px;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .week {
+    justify-content: space-between;
+    inline-size: 100%;
+  }
+
+  .weekButton {
+    flex-basis: 40px;
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .weekButton img {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+
+:global(html[dir='rtl']) .ageButton {
+  flex-direction: row-reverse;
+}
+
+:global(html[dir='rtl']) .ageMenu {
+  align-items: stretch;
+}
+
+:global(html[dir='rtl']) .ageOption,
+:global(html[dir='rtl']) .ageOptionActive {
+  text-align: start;
+}
+
+:global(html[dir='rtl']) .range {
+  direction: rtl;
+}
+
+:global(html[dir='rtl']) .gender {
+  direction: ltr;
+}
+
+:global(html[dir='rtl']) .week {
+  direction: rtl;
+}
+
+:global(html[dir='rtl']) .ageButton {
+  font: 400 13px / 1.75 var(--font-ar);
+}
+
+:global(html[dir='rtl']) .chevron {
+  font-family: var(--font-en-body);
+}
+
+:global(html[dir='rtl']) .ageOption,
+:global(html[dir='rtl']) .ageOptionActive {
+  font: 400 13px / 1.55 var(--font-ar);
+}
+
+:global(html[dir='rtl']) .title {
+  text-align: start;
+}
+
+:global(html[dir='rtl']) .label {
+  inline-size: 100%;
+  justify-content: flex-end;
+}
+
+:global(html[dir='rtl']) .range {
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .ageButton {
+  justify-content: flex-start;
+}
+
+@media (max-width: 767px) {
+  .spacer {
+    display: none;
+  }
+
+  :global(html[dir='ar']) .title {
+    font-size: 30px;
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+
+  :global(html[dir='ar']) .gender {
+    margin-inline-start: auto;
+  }
+
+  :global(html[dir='ar']) .ageButton {
+    inline-size: 140px;
+    min-block-size: 48px;
+  }
+
+  :global(html[dir='en']) .ageButton {
+    inline-size: 137px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weekButton,
+  .gender button,
+  .ageButton,
+  .ageOption,
+  .ageOptionActive {
+    transition: none;
+  }
+}

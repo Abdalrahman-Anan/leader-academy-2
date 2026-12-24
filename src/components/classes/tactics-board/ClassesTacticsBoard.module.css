@@ -1,0 +1,594 @@
+.section {
+  inline-size: 100%;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  align-items: start;
+  gap: var(--space-24);
+  padding: 0 var(--space-64) 110px;
+}
+
+.pitch {
+  position: relative;
+  min-inline-size: 0;
+  aspect-ratio: 820 / 560;
+  overflow: clip;
+  border-radius: var(--radius-tactics-pitch);
+  background: var(--tactics-pitch-surface);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 12.5%, var(--tactics-pitch-stripe) 12.5% 25%);
+}
+
+.pitchLinesDesktop,
+.pitchLinesMobile,
+.centreDesktop,
+.centreMobile,
+.runsDesktop,
+.runsMobile,
+.hud {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* Percentages retain the original 820 × 560 geometry as the pitch resizes. */
+.pitchLinesDesktop {
+  inset-block: 6.428571%;
+  inset-inline: 4.390244%;
+  inline-size: 91.219512%;
+  block-size: 87.142857%;
+}
+
+.pitchLinesMobile,
+.centreMobile,
+.runsMobile {
+  display: none;
+}
+
+.centreDesktop {
+  inset-block-start: 36.607143%;
+  inset-inline: 0;
+  inline-size: 18.292683%;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.runsDesktop {
+  inset-block-start: 28.571429%;
+  inset-inline-start: 24.390244%;
+  inline-size: 56.097561%;
+  block-size: 41.071429%;
+}
+
+.hud {
+  inset-block-start: 2.857143%;
+  inset-inline-start: 1.95122%;
+  inline-size: 47.804878%;
+  block-size: 94.285714%;
+}
+
+.marker {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: var(--marker-x);
+  inset-block-start: var(--marker-y);
+  inline-size: clamp(44px, 7.804878cqw, 64px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.markerArtwork,
+.markerHalo,
+.markerDot {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.markerArtwork {
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--motion-class-switch-duration) var(--motion-easing);
+}
+
+.markerArtwork[data-visible='true'] {
+  opacity: 1;
+}
+
+.markerHalo {
+  inset: 0;
+}
+
+.markerDot {
+  inset: 21.875%;
+}
+
+.markerHalo img,
+.markerDot img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.markerNumber,
+.markerNumberActive {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--media-text);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  transition: color var(--motion-class-switch-duration) var(--motion-easing);
+}
+
+.markerNumberActive {
+  color: var(--accent-on);
+}
+
+.marker:focus-visible,
+.legendRow:focus-visible,
+.legendActive:focus-visible,
+.chip:focus-visible,
+.chipActive:focus-visible,
+.schedule:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
+
+.panel {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-16);
+  text-align: start;
+}
+
+.pass {
+  overflow: clip;
+  border: 1.5px solid var(--accent-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.passHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-16) 22px;
+  color: var(--accent-on);
+  background: var(--accent-default);
+}
+
+.passBrand,
+.passNumber,
+.brand {
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+}
+
+.passBody,
+.classDetails {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.passBody {
+  padding: var(--space-24);
+}
+
+.details,
+.classDetails {
+  inline-size: 100%;
+}
+
+.classDetails[data-switched='true'] {
+  animation: classSwitch var(--motion-class-switch-duration) var(--motion-easing);
+}
+
+.classTitle {
+  inline-size: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font: 500 28px / 1.16 var(--font-en-display);
+  letter-spacing: -0.01em;
+}
+
+.facts {
+  display: flex;
+  inline-size: 100%;
+  gap: var(--space-12);
+}
+
+.fact {
+  display: flex;
+  min-inline-size: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding: var(--space-16);
+  border-radius: var(--radius-tactics-fact);
+  background: var(--bg-raised);
+}
+
+.factLabel {
+  inline-size: 100%;
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.factNumber,
+.factValue {
+  inline-size: 100%;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font: 500 18px / 1.3 var(--font-en-display);
+  letter-spacing: -0.005em;
+}
+
+.schedule {
+  display: flex;
+  min-block-size: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+  inline-size: 100%;
+  padding-inline: var(--button-padding-inline);
+  border-radius: var(--radius-pill);
+  color: var(--accent-on);
+  background: var(--accent-default);
+  font: 700 var(--type-en-button-size) / var(--type-en-button-line) var(--font-en-body);
+  text-decoration: none;
+}
+
+.scheduleArrow {
+  flex: 0 0 15px;
+  inline-size: 15px;
+  block-size: 14px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.legendRow,
+.legendActive {
+  display: flex;
+  min-block-size: 48px;
+  align-items: center;
+  gap: var(--space-12);
+  inline-size: 100%;
+  padding: var(--space-12) 14px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-field);
+  color: var(--text-primary);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--motion-class-switch-duration) var(--motion-easing),
+    border-color var(--motion-class-switch-duration) var(--motion-easing);
+}
+
+.legendActive {
+  border-color: var(--border-strong);
+  background: var(--bg-raised);
+}
+
+.legendNumber,
+.legendNumberActive,
+.legendAge {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  transition: color var(--motion-class-switch-duration) var(--motion-easing);
+}
+
+.legendNumberActive {
+  color: var(--text-accent);
+}
+
+.legendTitle {
+  min-inline-size: 0;
+  flex: 1;
+  font: 400 var(--type-en-body-small-size) / var(--type-en-body-small-line) var(--font-en-body);
+}
+
+.chips {
+  display: none;
+}
+
+.chip,
+.chipActive {
+  min-block-size: 33px;
+  max-inline-size: 100%;
+  padding: var(--chip-padding-block) var(--space-12);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-chip);
+  color: var(--text-primary);
+  background: transparent;
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-align: start;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--motion-class-switch-duration) var(--motion-easing),
+    border-color var(--motion-class-switch-duration) var(--motion-easing),
+    color var(--motion-class-switch-duration) var(--motion-easing);
+}
+
+.chipActive {
+  border-color: var(--accent-default);
+  color: var(--text-accent);
+  background: var(--accent-glow);
+}
+
+:global(html[dir='rtl']) .stripes {
+  background: repeating-linear-gradient(to left, transparent 0 12.5%, var(--tactics-pitch-stripe) 12.5% 25%);
+}
+
+/* Mirror the asymmetric tactical route as well as the RTL marker positions. */
+:global(html[dir='rtl']) .runsDesktop,
+:global(html[dir='rtl']) .runsMobile {
+  transform: scaleX(-1);
+}
+
+:global(html[dir='rtl']) .passBrand,
+:global(html[dir='rtl']) .passNumber {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .classTitle {
+  font: 600 28px / 1.5 var(--font-ar);
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .factLabel,
+:global(html[dir='rtl']) .legendNumber,
+:global(html[dir='rtl']) .legendNumberActive,
+:global(html[dir='rtl']) .legendAge {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .factNumber,
+:global(html[dir='rtl']) .factValue {
+  font: 500 18px / 1.3 var(--font-ar);
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .schedule {
+  font: 600 var(--type-ar-button-size) / var(--type-ar-button-line) var(--font-ar);
+}
+
+:global(html[dir='rtl']) .legendTitle {
+  font: 400 var(--type-ar-body-small-size) / var(--type-ar-body-small-line) var(--font-ar);
+}
+
+/* Landscape tablet: proportional pitch, readable panel; not a Figma tablet frame. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+    padding-inline: var(--space-32);
+    padding-block-end: 72px;
+  }
+}
+
+/* Portrait tablet uses a wide pitch and a two-column panel/chip arrangement. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 var(--space-32) 72px;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-24);
+  }
+
+  .legend,
+  .hud {
+    display: none;
+  }
+
+  .chips {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .chip,
+  .chipActive {
+    min-block-size: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: var(--space-8) var(--space-24) 56px;
+  }
+
+  .pitch {
+    flex: 0 0 470px;
+    inline-size: 100%;
+    block-size: 470px;
+    aspect-ratio: auto;
+    border-radius: var(--radius-tactics-pitch-mobile);
+  }
+
+  .stripes,
+  :global(html[dir='rtl']) .stripes {
+    background: repeating-linear-gradient(to bottom, transparent 0 16.666667%, var(--tactics-pitch-stripe) 16.666667% 33.333333%);
+  }
+
+  .pitchLinesDesktop,
+  .centreDesktop,
+  .runsDesktop,
+  .hud {
+    display: none;
+  }
+
+  .pitchLinesMobile {
+    display: block;
+    inset: 20px;
+    inline-size: calc(100% - 40px);
+    block-size: calc(100% - 40px);
+  }
+
+  .centreMobile {
+    display: block;
+    inset-block-start: 185px;
+    inset-inline: 0;
+    inline-size: 100px;
+    block-size: 100px;
+    margin-inline: auto;
+  }
+
+  .runsMobile {
+    display: block;
+    inset-block-start: 110px;
+    inset-inline-start: 26.315789%;
+    inline-size: 46.783626%;
+    block-size: 270px;
+  }
+
+  .marker {
+    inset-inline-start: var(--marker-mobile-x);
+    inset-block-start: var(--marker-mobile-y);
+    inline-size: 52px;
+  }
+
+  .markerDot {
+    inset: 19.230769%;
+  }
+
+  .panel {
+    inline-size: 100%;
+    gap: 14px;
+  }
+
+  .pass {
+    border-radius: var(--radius-tactics-pass-mobile);
+  }
+
+  .passBody,
+  .classDetails {
+    gap: 14px;
+  }
+
+  .passBody {
+    padding: 18px;
+  }
+
+  .classTitle {
+    font-size: var(--type-en-mobile-h2-size);
+    line-height: var(--type-en-mobile-h2-line);
+    letter-spacing: -0.005em;
+  }
+
+  .facts {
+    gap: 10px;
+  }
+
+  .fact {
+    gap: var(--space-4);
+    padding: var(--space-12);
+    border-radius: var(--radius-field);
+  }
+
+  .factNumber,
+  .factValue {
+    font-size: 15px;
+  }
+
+  .legend {
+    display: none;
+  }
+
+  .chips {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+    inline-size: 100%;
+  }
+
+  :global(html[dir='rtl']) .classTitle {
+    font-size: var(--type-ar-mobile-h2-size);
+    line-height: var(--type-ar-mobile-h2-line);
+  }
+
+  :global(html[dir='rtl']) .factNumber,
+  :global(html[dir='rtl']) .factValue {
+    font-size: 15px;
+  }
+
+  :global(html[dir='rtl']) .chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+:global(html[dir='rtl']) .chip,
+:global(html[dir='rtl']) .chipActive {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@keyframes classSwitch {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classDetails[data-switched='true'] {
+    animation: none;
+  }
+
+  .markerArtwork,
+  .markerNumber,
+  .markerNumberActive,
+  .legendRow,
+  .legendActive,
+  .legendNumber,
+  .legendNumberActive,
+  .chip,
+  .chipActive {
+    transition: none;
+  }
+}

@@ -7,6 +7,7 @@
 - Keep page components under `src/components/<page>/`, organized by section (for example, `src/components/home/hero`, `journey-1`, and `journey-2`). Keep route files in `src/app` focused on routing and composition; do not place page components under `src/app`.
 - Give each substantial page section its own component file. Keep Journey 01 and Journey 02 in separate files rather than combining both in a single `Journeys.tsx` file.
 - Keep each substantial page section's verified research in its own `research/home-*.md` file (for example, `research/home-journey-03.md`, `research/home-journey-04.md`, and `research/home-membership.md`). Each section reference must cover EN/AR Desktop and Mobile from Concept 2 Figma; do not combine new sections into a shared multi-section research document.
+- Follow the permanent `Research:` protocol in `research/README.md` for research-only requests. Requests such as `Research: home-journey-05`, `Research: about-team`, or `Research: global-cta, global-footer` authorize read-only Concept 2 Figma research and dedicated `research/*.md` documentation for only the named section(s); they do not authorize application implementation.
 - Trigger section entrance animations when the user reaches the section during scrolling, not automatically from a page refresh. Run each section reveal once per page visit and honor reduced-motion preferences.
 - Co-locate component-specific `*.module.css` with components. Introduce shared components and feature folders only when real implementation requires them.
 - English and Arabic are required. Use the shared next-intl routing/navigation helpers and message catalogs. Derive document language and direction from the validated locale; use logical CSS properties for LTR/RTL compatibility.
@@ -64,6 +65,18 @@ Independent work that does not depend on unresolved decisions may continue. Neve
 - Keep final reports very short: completion status, build result, and blockers only.
 - Work on the explicitly assigned task only.
 - Stop after completing the assigned task and wait for owner review.
+
+## Section implementation workflow
+
+- For an assigned page-section implementation, read only its verified section research, prototype-map destinations, and the existing components, tokens, messages, and assets it depends on.
+- Resolve blocking unknowns with the owner before coding; do not repeat Figma research when the documented reference already answers the question.
+- Implement only the assigned sections, reuse existing project patterns, localize EN/AR, record asset provenance and implementation status, then run only the validation permitted for the task.
+- **Critical RTL invariant (overrides any Figma frame, screenshot, or research that visually places Arabic content on the left): Arabic copy and Arabic section content must begin and align at the physical right edge (the inline-start edge in RTL). Never reproduce a left-aligned Arabic sentence just because a Figma reference shows it. Preserve the reference's other structure and visual details while correcting this alignment.**
+- Use `text-align: start` for right-aligned Arabic text in an RTL context; do not use `text-align: end` for this purpose (`start` is the right edge and `end` is the left edge in RTL). Keep Arabic text direction RTL and let mixed-direction numbers/Latin content use appropriate `<bdi>`/`dir="ltr"` isolation.
+- In `flex-direction: column` under `dir="rtl"`, the cross axis is inline: `align-items: flex-start` places content on the right, while `align-items: flex-end` places it on the left. For Arabic section labels, headings, copy blocks, cards, and controls that should start at the right edge, use the RTL-equivalent of `align-items: flex-start` and ensure text containers have the available inline width before applying `text-align: start`; avoid shrink-to-content widths that make alignment appear ineffective.
+- Audit every RTL breakpoint and nested flex/grid wrapper, not only the text node. Check the physical bounding-box edge of Arabic labels, headings, paragraphs, card details, and controls so they do not unexpectedly start at the left. Treat an opposite Figma alignment as a reference defect for Arabic copy alignment, not as an implementation target.
+- Before finishing, check every generated asset URL against the exact local filename and verify that each expected image, SVG, and responsive variant exists under `public/assets`.
+- Keep the requested work scoped; stop after reporting completion, validation, and any blockers for owner review.
 
 ## Current Design System implementation gate
 

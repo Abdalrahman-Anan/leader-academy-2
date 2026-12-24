@@ -42,6 +42,18 @@ Implemented the shared localized navbar in `src/app/[locale]/layout.tsx` and the
 
 `pnpm build` passed for this stage. No other validation or manual UI testing was run.
 
+## Home Journey 03, Journey 04, and Membership stage
+
+Implemented the requested Home sections under `src/components/home/journey-3/`, `journey-4/`, and `membership/`, then composed them after Journey 02 on the Home route.
+
+- Journey 03: localized weekly schedule with keyboard-accessible day buttons, rotating fixed-time classes, SAT status/highlight states, statistics, and the prototype timetable destination. Arabic non-SAT days use fixed times and neutral upcoming statuses per owner decision.
+- Journey 04: localized four-reason section with responsive Desktop/Tablet/Mobile layout and logical reading order for Arabic Desktop per owner decision.
+- Membership: localized duration/player selectors, all three feature tickets, formula-derived totals, ticket chips, sign-in CTAs, and a mobile snap strip with active dot updates. Uses the approved Arabic Elite description, Readex Pro for Arabic feature text, Roboto Bold formula typography, preserved sibling selector wording, and formula-derived combined totals.
+- Shared Journey reveal remains scroll-triggered once per visit and honors reduced motion. Original Journey 03/04 scene assets are local and documented with Figma node provenance in `docs/design-system-assets.md`.
+- Added the concise section implementation workflow to `AGENTS.md`.
+
+`pnpm build` passed, including Next.js TypeScript validation and static generation of `/en` and `/ar`. No browser or manual visual testing was run, in line with owner workflow instructions.
+
 ## Home Journey 01 and Journey 02 stage
 
 Implemented Journey 01 and Journey 02 on Home in `src/components/home/journey-1/Journey01.tsx` and `src/components/home/journey-2/Journey02.tsx`. Shared scene/reveal primitives and styles live in `src/components/home/shared/`; the path carousel lives with Journey 02.

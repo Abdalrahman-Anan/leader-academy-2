@@ -1,0 +1,579 @@
+/* Concept 2 Contact — Press room section.
+ * Verified: EN/AR Desktop & Mobile (research/contact-press-room.md §1–§7).
+ * Tablet: engineering adaptation, not Figma-verified.
+ * Channel tile artwork (phone/email/location, Desktop & Mobile, Night & Day)
+ * is not yet in public/assets/figma/concept-2/; icon slots are reserved below.
+ */
+
+.root {
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
+  padding-block: 150px 110px;
+  padding-inline: 64px;
+  max-inline-size: 1344px;
+  margin-inline: auto;
+}
+
+/* ---------- Copy column ---------- */
+.copyColumn {
+  flex: 0 0 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-accent);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+  background: var(--text-accent);
+}
+
+.heading {
+  margin: 0;
+  inline-size: 100%;
+  color: var(--text-primary);
+  font: 600 var(--type-en-h1-size) / var(--type-en-h1-line) var(--font-en-display);
+  letter-spacing: var(--type-en-h1-tracking);
+}
+
+.support {
+  margin: 0;
+  inline-size: 100%;
+  color: var(--text-muted);
+  font: 400 var(--type-en-body-large-size) / var(--type-en-body-large-line) var(--font-en-body);
+}
+
+/* ---------- Channels ---------- */
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  inline-size: 100%;
+}
+
+.channel {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  inline-size: 100%;
+  padding: 18px;
+  border: 1px solid var(--border-default);
+  border-radius: 18px;
+  background: var(--bg-surface);
+}
+
+.icon {
+  position: relative;
+  inline-size: 48px;
+  block-size: 48px;
+  flex: 0 0 48px;
+}
+
+.icon img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.iconDay,
+.iconMobileNight,
+.iconMobileDay {
+  display: none;
+}
+
+:global(:root[data-theme='Day']) .iconNight {
+  display: none;
+}
+
+:global(:root[data-theme='Day']) .iconDay {
+  display: block;
+}
+
+.channelText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.channelLabel {
+  margin: 0;
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.channelValue {
+  margin: 0;
+  color: var(--text-primary);
+  font: 400 var(--type-en-body-large-size) / var(--type-en-body-large-line) var(--font-en-body);
+}
+
+/* ---------- Social ---------- */
+.social {
+  display: flex;
+  gap: 10px;
+  inline-size: 206px;
+}
+
+.socialCircle {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.socialCircle img,
+.socialCircle svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+/* ---------- Registration card ---------- */
+.card {
+  flex: 0 0 600px;
+  inline-size: 600px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px 0 #00000066;
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  background: var(--bg-raised);
+}
+
+.logoGroup {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 17px;
+  background: #ffffff;
+}
+
+.logoImg {
+  inline-size: 24px;
+  block-size: 24px;
+  display: block;
+}
+
+.cardRegLabel {
+  margin: 0;
+  color: var(--text-primary);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.cardMarker {
+  margin: 0;
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  padding-top: 16px;
+  padding-inline: 28px;
+}
+
+.progressBar {
+  inline-size: 131px;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--border-default);
+}
+
+.progressBar.active {
+  background: var(--accent-default);
+}
+
+/* ---------- Form fields ---------- */
+.fields {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  inline-size: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  inline-size: 100%;
+}
+
+.fieldLabel {
+  margin: 0;
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  min-block-size: 54px;
+  inline-size: 100%;
+}
+
+.control:focus-within {
+  border: 1.5px solid var(--accent-default);
+  box-shadow: 0 0 0 4px #c7ff2e2e;
+}
+
+.control.error {
+  border: 1.5px solid var(--status-live);
+  box-shadow: none;
+}
+
+.control.textarea {
+  min-block-size: 132px;
+  padding: 0;
+}
+
+.control.textarea:focus-within {
+  box-shadow: none;
+}
+
+.input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 54px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--text-primary);
+  background: transparent;
+  font: 400 var(--type-en-body-size) / var(--type-en-body-line) var(--font-en-body);
+  text-align: start;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.textarea {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 132px;
+  padding-block: 16px;
+  padding-inline: 16px;
+  border: 0;
+  outline: 0;
+  color: var(--text-primary);
+  background: transparent;
+  resize: none;
+  font: 400 var(--type-en-body-size) / var(--type-en-body-line) var(--font-en-body);
+  text-align: start;
+  vertical-align: top;
+}
+
+.textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.fieldError {
+  margin: 0;
+  color: var(--status-live);
+  font: 400 var(--type-en-body-small-size) / var(--type-en-body-small-line) var(--font-en-body);
+}
+
+.sendButton {
+  width: 100%;
+}
+
+/* ---------- RTL typography ---------- */
+:global(html[dir='rtl']) .label,
+:global(html[dir='rtl']) .channelLabel,
+:global(html[dir='rtl']) .fieldLabel,
+:global(html[dir='rtl']) .cardRegLabel,
+:global(html[dir='rtl']) .cardMarker {
+  font-family: var(--font-ar);
+  font-weight: 500;
+  font-size: var(--type-ar-label-size);
+  line-height: var(--type-ar-label-line);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .heading {
+  font-family: var(--font-ar);
+  font-weight: 600;
+  font-size: var(--type-ar-h1-size);
+  line-height: var(--type-ar-h1-line);
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .support,
+:global(html[dir='rtl']) .channelValue {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-large-size);
+  line-height: var(--type-ar-body-large-line);
+}
+
+:global(html[dir='rtl']) .input,
+:global(html[dir='rtl']) .textarea {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-size);
+  line-height: var(--type-ar-body-line);
+}
+
+:global(html[dir='rtl']) .fieldError {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-small-size);
+  line-height: var(--type-ar-body-small-line);
+}
+
+/* ---------- Tablet: engineering adaptation ---------- */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .root {
+    flex-direction: column;
+    gap: 32px;
+    padding-block: 120px 80px;
+    padding-inline: 40px;
+    max-inline-size: 900px;
+  }
+
+  .copyColumn {
+    flex: 0 0 auto;
+    inline-size: 100%;
+    gap: 22px;
+  }
+
+  .card {
+    flex: 0 0 auto;
+    inline-size: 100%;
+  }
+
+  .fields {
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .control {
+    min-block-size: 52px;
+  }
+
+  .input {
+    block-size: 52px;
+  }
+
+  .control.textarea {
+    min-block-size: 120px;
+  }
+
+  :global(html[dir='rtl']) .heading {
+    font-size: 36px;
+    line-height: 1.42;
+  }
+
+  :global(html[dir='rtl']) .support,
+  :global(html[dir='rtl']) .channelValue {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .root {
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 136px 24px;
+    padding-inline: 24px;
+    max-inline-size: 342px;
+    margin-inline: auto;
+  }
+
+  /* Flatten the copy column so the card sits between the copy and the channels,
+     matching the verified mobile order: label → heading → support → form → channels → social. */
+  .copyColumn {
+    display: contents;
+  }
+
+  .label,
+  .heading,
+  .support,
+  .channels,
+  .social {
+    inline-size: 100%;
+  }
+
+  .heading {
+    font: 600 var(--type-en-mobile-display-size) / var(--type-en-mobile-display-line) var(--font-en-display);
+    letter-spacing: var(--type-en-mobile-display-tracking);
+  }
+
+  .support {
+    font: 400 var(--type-en-body-size) / var(--type-en-body-line) var(--font-en-body);
+  }
+
+  .channels {
+    gap: 12px;
+  }
+
+  .channel {
+    gap: 14px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .icon {
+    inline-size: 44px;
+    block-size: 44px;
+    flex: 0 0 44px;
+  }
+
+  .iconNight,
+  .iconDay {
+    display: none;
+  }
+
+  .iconMobileNight {
+    display: block;
+  }
+
+  :global(:root[data-theme='Day']) .iconMobileNight {
+    display: none;
+  }
+
+  :global(:root[data-theme='Day']) .iconMobileDay {
+    display: block;
+  }
+
+  .channelLabel {
+    font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  }
+
+  .channelValue {
+    font: 400 var(--type-en-body-size) / var(--type-en-body-line) var(--font-en-body);
+  }
+
+  .social {
+    inline-size: 206px;
+  }
+
+  .card {
+    flex: 0 0 auto;
+    inline-size: 100%;
+    border-radius: 22px;
+    box-shadow: none;
+  }
+
+  .cardHeader {
+    padding: 14px 18px;
+  }
+
+  .logoGroup {
+    gap: 10px;
+  }
+
+  .badge {
+    inline-size: 30px;
+    block-size: 30px;
+    border-radius: 15px;
+  }
+
+  .logoImg {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+
+  .progress {
+    padding-top: 14px;
+    padding-inline: 18px;
+    gap: 6px;
+  }
+
+  .progressBar {
+    inline-size: 71.5px;
+    block-size: 4px;
+  }
+
+  .fields {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .control {
+    min-block-size: 54px;
+  }
+
+  .input {
+    block-size: 54px;
+  }
+
+  .control.textarea {
+    min-block-size: 120px;
+  }
+
+  :global(html[dir='rtl']) .heading {
+    font-family: var(--font-ar);
+    font-size: var(--type-ar-mobile-display-size);
+    line-height: var(--type-ar-mobile-display-line);
+    letter-spacing: 0;
+  }
+
+  :global(html[dir='rtl']) .support,
+  :global(html[dir='rtl']) .channelValue {
+    font-family: var(--font-ar);
+    font-size: var(--type-ar-body-size);
+    line-height: var(--type-ar-body-line);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .progressBar {
+    transition: none;
+  }
+}

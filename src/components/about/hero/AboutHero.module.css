@@ -1,0 +1,256 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  inline-size: 100%;
+  max-inline-size: 1344px;
+  margin-inline: auto;
+  padding: 150px 64px 96px;
+}
+
+/* ---------- Copy ---------- */
+.copy {
+  display: flex;
+  flex: 0 1 612px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+  min-inline-size: 0;
+}
+
+.label,
+.title,
+.body {
+  margin: 0;
+}
+
+/* The dot is the first flex item, so it sits on the inline-start side:
+   left in EN, right in AR. */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-accent);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.label::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+  background: var(--accent-default);
+}
+
+.title {
+  color: var(--text-primary);
+  font: 600 var(--type-en-h1-size) / var(--type-en-h1-line) var(--font-en-display);
+  letter-spacing: var(--type-en-h1-tracking);
+}
+
+.body {
+  color: var(--text-muted);
+  font: 400 var(--type-en-body-large-size) / var(--type-en-body-large-line) var(--font-en-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---------- Photo ---------- */
+.photo {
+  position: relative;
+  flex: 0 0 540px;
+  inline-size: 540px;
+  block-size: 620px;
+  margin: 0;
+  border-radius: 28px;
+  overflow: clip;
+  background: var(--bg-page);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Always-dark scrim: dark at the bottom edge so the glass chip stays legible. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, #060a12e6, #060a121a 55%, #060a1200);
+}
+
+.ticks {
+  position: absolute;
+  inset: 20px;
+  pointer-events: none;
+  background: url('/assets/figma/concept-2/about-hero-ticks.svg') center / 100% 100% no-repeat;
+}
+
+.caption {
+  position: absolute;
+  inset-block-end: 24px;
+  inset-inline-start: 24px;
+  margin: 0;
+  max-inline-size: calc(100% - 48px);
+}
+
+.caption .chip {
+  font: 400 var(--type-en-body-small-size) / 1.55 var(--font-en-body);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
+/* ---------- RTL typography ---------- */
+:global(html[dir='rtl']) .label {
+  font-family: var(--font-ar);
+  font-weight: 500;
+  font-size: var(--type-ar-label-size);
+  line-height: var(--type-ar-label-line);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .title {
+  font-family: var(--font-ar);
+  font-weight: 600;
+  font-size: var(--type-ar-h1-size);
+  line-height: var(--type-ar-h1-line);
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .body {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-large-size);
+  line-height: var(--type-ar-body-large-line);
+}
+
+:global(html[dir='rtl']) .caption .chip {
+  font: 400 var(--type-ar-body-small-size) / var(--type-ar-body-small-line) var(--font-ar);
+}
+
+/* ---------- Tablet and mobile: stacked ---------- */
+@media (max-width: 1199px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 136px 24px 40px;
+  }
+
+  .copy {
+    flex: 0 0 auto;
+    inline-size: 100%;
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 30px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  .body {
+    font-size: var(--type-en-body-size);
+    line-height: var(--type-en-body-line);
+  }
+
+  .photo {
+    flex: 0 0 auto;
+    inline-size: 100%;
+    max-inline-size: 342px;
+    block-size: 380px;
+    border-radius: 24px;
+  }
+
+  /* Mobile frames carry only the image and chip. */
+  .scrim,
+  .ticks {
+    display: none;
+  }
+
+  .caption {
+    inset-block-end: 16px;
+    inset-inline-start: 16px;
+    max-inline-size: calc(100% - 32px);
+  }
+
+  :global(html[dir='rtl']) .title {
+    font-family: var(--font-ar);
+    font-size: var(--type-ar-mobile-h1-size);
+    line-height: var(--type-ar-mobile-h1-line);
+    letter-spacing: 0;
+  }
+
+  :global(html[dir='rtl']) .body {
+    font-family: var(--font-ar);
+    font-size: var(--type-ar-body-size);
+    line-height: var(--type-ar-body-line);
+  }
+}
+
+/* Tablet adaptation derived from the Desktop and Mobile references. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero {
+    gap: 48px;
+    padding: 152px 40px 56px;
+  }
+
+  .copy {
+    gap: 22px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+  }
+
+  .photo {
+    inline-size: 100%;
+    max-inline-size: 520px;
+    block-size: 520px;
+    border-radius: 28px;
+  }
+
+  :global(html[dir='rtl']) .title {
+    font-size: 36px;
+    line-height: 1.42;
+  }
+}
+
+/* Laptop adaptation: keep the inline composition while the content column tightens. */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .hero {
+    gap: 44px;
+    padding: 128px 48px 80px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 1.12;
+  }
+
+  :global(html[dir='rtl']) .title {
+    font-size: 38px;
+    line-height: 1.42;
+  }
+
+  .photo {
+    flex-basis: 440px;
+    inline-size: 440px;
+    block-size: 580px;
+  }
+}

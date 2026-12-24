@@ -1,0 +1,145 @@
+.section {
+  padding: 8px 64px 32px;
+}
+
+.axis {
+  position: relative;
+  block-size: 104px;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.session,
+.sessionActive {
+  position: absolute;
+  inset-block-start: 43px;
+  inset-inline-start: var(--x);
+  inline-size: 6.0033%;
+  block-size: 18px;
+  border-radius: 6px;
+  background: var(--border-strong);
+}
+
+.sessionActive {
+  background: var(--accent-default);
+}
+
+.tick {
+  position: absolute;
+  inset-block-start: 65px;
+  inset-inline-start: var(--x);
+  inline-size: 1px;
+  block-size: 10px;
+  background: var(--border-strong);
+}
+
+.hour {
+  position: absolute;
+  inset-block-start: 77px;
+  inset-inline-start: var(--x);
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nowLine {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -1px;
+  inset-inline-start: 72.573%;
+  inline-size: 2px;
+  block-size: 104px;
+  background: var(--status-live);
+}
+
+.nowChip {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 9px;
+  inset-inline-start: calc(72.573% + 6px);
+  display: flex;
+  min-block-size: 33px;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid var(--status-live);
+  border-radius: var(--radius-chip);
+  color: var(--text-primary);
+  background: var(--status-live);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+:global(html[dir='rtl']) .section {
+  text-align: start;
+}
+
+:global(html[dir='rtl']) .hour {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+}
+
+:global(html[dir='rtl']) .nowChip {
+  flex-direction: row-reverse;
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section {
+    padding-inline: clamp(32px, 5vw, 48px);
+  }
+
+  .axis {
+    block-size: 96px;
+  }
+
+  .hour {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .session,
+  .sessionActive {
+    inline-size: 6%;
+    block-size: 16px;
+  }
+
+  .nowChip {
+    min-block-size: 30px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session,
+  .sessionActive,
+  .nowLine,
+  .nowChip {
+    transition: none;
+  }
+}

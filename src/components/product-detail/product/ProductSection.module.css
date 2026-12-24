@@ -1,0 +1,89 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 560px);
+  align-items: center;
+  gap: 24px 56px;
+  padding: 140px 64px 96px;
+}
+
+.back {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  justify-self: start;
+  align-self: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+  font: 500 14px / 1.55 var(--font-en-body);
+  text-decoration: none;
+}
+.back img { inline-size: 40px; block-size: 40px; }
+.back:hover { color: var(--text-accent); }
+.back:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 4px; border-radius: var(--radius-pill); }
+:global(html[dir='rtl']) .back { font-family: var(--font-ar); }
+
+.gallery { overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-product-gallery); }
+.gallery img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.info, .options { display: flex; min-inline-size: 0; flex-direction: column; align-items: flex-start; gap: 22px; }
+.info { inline-size: 100%; text-align: start; }
+.info p, .title { margin: 0; }
+.label, .controlLabel {
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+.label { display: flex; align-items: center; gap: 10px; color: var(--text-accent); }
+.label::before { content: ''; inline-size: 8px; block-size: 8px; border-radius: 2px; background: var(--accent-default); }
+.title { color: var(--text-primary); font: 600 48px / 1.1 var(--font-en-display); letter-spacing: -0.015em; text-transform: uppercase; }
+.price { font-family: var(--font-en-body); font-size: 36px; }
+.description { color: var(--text-muted); font: 400 16px / 1.55 var(--font-en-body); }
+.sizes, .stepper, .actions { display: flex; align-items: center; gap: 8px; }
+.stepper { gap: 6px; }
+.actions { flex-wrap: wrap; gap: 12px; }
+.pill {
+  display: grid;
+  min-inline-size: 46px;
+  min-block-size: 46px;
+  place-items: center;
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-primary);
+  font: 400 14px / 1.55 var(--font-en-body);
+  cursor: pointer;
+}
+.pill[aria-pressed='true'], .count { border-color: var(--accent-default); background: var(--accent-default); color: var(--accent-on); }
+.count { min-inline-size: 42px; padding-inline: 10px; }
+.stepper button { padding-inline: 12px; }
+.pill:disabled { cursor: default; }
+.pill:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 3px; }
+:global(html[dir='rtl']) .label, :global(html[dir='rtl']) .controlLabel { font-family: var(--font-ar); font-size: 12px; line-height: 1.5; letter-spacing: 0; text-transform: none; }
+:global(html[dir='rtl']) .title { font: 600 40px / 1.42 var(--font-ar); letter-spacing: 0; text-transform: none; }
+:global(html[dir='rtl']) .price { font-family: var(--font-currency); }
+:global(html[dir='rtl']) .description { font-family: var(--font-ar); line-height: 1.75; }
+:global(html[dir='rtl']) .pill { font-family: var(--font-ar); font-size: 13px; }
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section { gap: 32px; padding: 100px 40px 72px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .title { font-size: clamp(28px, 4vw, 48px); }
+  :global(html[dir='rtl']) .title { font-size: clamp(24px, 3.4vw, 40px); }
+}
+@media (max-width: 767px) {
+  .section { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 132px 24px 40px; }
+  .back { align-self: flex-start; }
+  .gallery { aspect-ratio: 342 / 360; border-radius: var(--radius-product-gallery-mobile); }
+  .info, .options { gap: 16px; }
+  .title { font-size: 28px; line-height: 1.18; letter-spacing: -0.008em; }
+  :global(html[dir='rtl']) .title { font-size: 24px; line-height: 1.45; }
+  .price { font-family: var(--font-currency); font-size: 28px; }
+  .description { font-size: 15px; line-height: 1.55; }
+  .controlLabel, .options:has(> .controlLabel:only-child), .actions .buy { display: none; }
+  .actions { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .actions > button:not(.pill) { inline-size: 100%; }
+  .pill { min-block-size: 42px; min-inline-size: 38px; padding-inline: 14px; font-size: 13px; }
+  .stepper .pill { min-inline-size: 39px; }
+  .count { min-inline-size: 34px; }
+  :global(html[dir='rtl']) .pill { font-family: var(--font-en-body); }
+}

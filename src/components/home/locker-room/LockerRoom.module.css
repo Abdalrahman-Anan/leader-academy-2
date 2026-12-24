@@ -1,0 +1,662 @@
+.section {
+  position: relative;
+  min-block-size: 800px;
+  overflow: hidden;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.section::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  background: url("/assets/figma/concept-2/locker-room-shop-preview.png")
+    center / cover no-repeat;
+}
+
+.section::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(to right, #060a12f0, #060a128f 50%, #060a1200);
+}
+
+.copy {
+  position: absolute;
+  inset-block-start: 150px;
+  inset-inline-start: 64px;
+  z-index: 3;
+  display: flex;
+  max-inline-size: 470px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 0.9s var(--motion-easing),
+    transform 0.9s var(--motion-easing);
+}
+
+.section[data-shown="true"] .copy {
+  opacity: 1;
+  transform: none;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-accent);
+  font: 500 12px/1.4 var(--font-en-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.label span {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+  background: var(--accent-default);
+}
+
+.copy h2 {
+  max-inline-size: 470px;
+  margin: 0;
+  color: var(--text-primary);
+  font: 600 52px/1.1 var(--font-en-display);
+  letter-spacing: -1.5px;
+}
+
+.copy > p:not(.label) {
+  max-inline-size: 470px;
+  margin: 0;
+  color: var(--text-muted);
+  font: 400 19px/1.6 var(--font-en-body);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-inline-size: 470px;
+}
+
+.categories span {
+  padding: 7px 12px;
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-chip);
+  background: var(--glass-fill);
+  color: var(--text-primary);
+  font: 400 14px/1.55 var(--font-en-body);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  inset-block-start: 210px;
+  inset-inline-start: 520px;
+  inline-size: min(790px, calc(100% - 520px));
+  block-size: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #d9e0ed, #59667a);
+  box-shadow: 0 6px 12px #00000080;
+}
+
+.products {
+  position: absolute;
+  inset-block-start: 170px;
+  inset-inline-start: 520px;
+  inline-size: min(790px, calc(100% - 520px));
+  block-size: 560px;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  outline: 0;
+}
+
+.products:focus-visible {
+  outline: 2px solid var(--accent-default);
+  outline-offset: -2px;
+}
+.products.dragging {
+  cursor: grabbing;
+}
+
+.productsTrack {
+  display: flex;
+  direction: ltr;
+  flex-direction: row;
+  inline-size: max-content;
+  gap: 14px;
+  padding-inline-start: 51px;
+  will-change: transform;
+}
+
+.product {
+  position: relative;
+  direction: ltr;
+  inline-size: 250px;
+  block-size: 526px;
+  flex: 0 0 250px;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  transform: translateY(48px);
+  user-select: none;
+  transition:
+    opacity 0.9s var(--motion-easing),
+    transform 0.9s var(--motion-easing);
+}
+
+.section[data-shown="true"] .product {
+  opacity: 1;
+  transform: none;
+}
+.product:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.product:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.hanger {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-start: 44px;
+  inline-size: 151px;
+  block-size: 67.4px;
+  max-inline-size: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+}
+
+.tagString {
+  position: absolute;
+  inset-block-start: 360px;
+  inset-inline-start: 120px;
+  inline-size: 40px;
+  block-size: 1px;
+  max-inline-size: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  transform: rotate(90deg);
+  transform-origin: left center;
+}
+
+.productVisual {
+  position: absolute;
+  display: block;
+  inset-block-start: 49.68px;
+  inset-inline-start: -22px;
+  inline-size: 280px;
+  block-size: 280px;
+  overflow: visible;
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-repeat: no-repeat;
+  mask-size: 196.336px 251.241px;
+  mask-position: 43.451px 15.546px;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 196.336px 251.241px;
+  -webkit-mask-position: 43.451px 15.546px;
+}
+
+.productImage {
+  display: block;
+  inline-size: 280px;
+  block-size: 280px;
+  max-inline-size: none;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hoodie .productVisual {
+  inset-block-start: 46.88px;
+  inset-inline-start: -22px;
+  mask-size: 207.203px 241.941px;
+  mask-position: 38.02px 17.109px;
+  -webkit-mask-size: 207.203px 241.941px;
+  -webkit-mask-position: 38.02px 17.109px;
+}
+
+.jersey .productVisual {
+  inset-block-start: 51.64px;
+  inset-inline-start: -23px;
+  mask-size: 150.232px 259.53px;
+  mask-position: 67.264px 11.888px;
+  -webkit-mask-size: 150.232px 259.53px;
+  -webkit-mask-position: 67.264px 11.888px;
+}
+
+.productTag {
+  position: absolute;
+  inset-block-start: 360px;
+  inset-inline-start: 25.5px;
+  display: flex;
+  max-inline-size: calc(100% - 36px);
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-chip);
+  background: var(--bg-surface);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.hoodie .productTag {
+  inset-inline-start: 57px;
+}
+.jersey .productTag {
+  inset-inline-start: 30px;
+}
+.productTag span {
+  color: var(--text-primary);
+  font: 400 12px/1.55 var(--font-en-body);
+}
+.productTag strong {
+  color: var(--text-accent);
+  font: 700 13px/1.55 var(--font-currency);
+}
+
+.actions {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.actions > a {
+  position: absolute;
+  inset-block-start: 570px;
+  inset-inline-start: 64px;
+  pointer-events: auto;
+}
+
+.dragChip {
+  position: absolute;
+  inset-block-end: 64px;
+  inset-inline-end: 64px;
+  padding: 7px 12px;
+  border: 1px solid var(--glass-stroke);
+  border-radius: var(--radius-chip);
+  background: var(--glass-fill);
+  color: var(--text-primary);
+  font: 500 12px/1.4 var(--font-en-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mobileDrag {
+  display: none;
+}
+
+.ticks {
+  position: absolute;
+  inset: 28px;
+  z-index: 5;
+  inline-size: calc(100% - 56px);
+  block-size: calc(100% - 56px);
+  pointer-events: none;
+}
+
+:global(html[dir="rtl"]) .section::after {
+  background: linear-gradient(to left, #060a12f0, #060a128f 50%, #060a1200);
+}
+:global(html[dir="rtl"]) .copy {
+  align-items: flex-start;
+  text-align: end;
+}
+:global(html[dir="rtl"]) .label {
+  flex-direction: row;
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+}
+:global(html[dir="rtl"]) .copy h2 {
+  font: 600 42px/1.42 var(--font-ar);
+  letter-spacing: 0;
+  text-align: start;
+}
+:global(html[dir="rtl"]) .copy > p:not(.label) {
+  font: 400 17px/1.8 var(--font-ar);
+  text-align: start;
+}
+:global(html[dir="rtl"]) .categories {
+  justify-content: flex-start;
+}
+:global(html[dir="rtl"]) .categories span {
+  font-family: var(--font-ar);
+  font-size: 13px;
+  line-height: 1.75;
+}
+:global(html[dir="rtl"]) .rail {
+  inset-inline: auto 34px;
+  background: linear-gradient(to left, #d9e0ed, #59667a);
+}
+:global(html[dir="rtl"]) .products {
+  inset-inline: auto 34px;
+}
+:global(html[dir="rtl"]) .productsTrack {
+  padding-inline: 0 51px;
+}
+:global(html[dir="rtl"]) .product {
+  direction: rtl;
+}
+:global(html[dir="rtl"]) .productVisual {
+  inset-inline-start: -19px;
+}
+:global(html[dir="rtl"]) .hoodie .productVisual {
+  inset-inline-start: -19px;
+}
+:global(html[dir="rtl"]) .jersey .productVisual {
+  inset-inline-start: -18px;
+}
+:global(html[dir="rtl"]) .productTag {
+  inset-inline-start: 25.5px;
+  inset-inline-end: auto;
+  text-align: end;
+}
+:global(html[dir="rtl"]) .hoodie .productTag {
+  inset-inline-start: 57px;
+  inset-inline-end: auto;
+}
+:global(html[dir="rtl"]) .jersey .productTag {
+  inset-inline-start: 30px;
+  inset-inline-end: auto;
+}
+:global(html[dir="rtl"]) .productTag span {
+  font-family: var(--font-en-body);
+}
+:global(html[dir="rtl"]) .actions > a {
+  inset-inline-start: 64px;
+  inset-inline-end: auto;
+}
+:global(html[dir="rtl"]) .dragChip {
+  inset-inline-end: 64px;
+  inset-inline-start: auto;
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+  .copy {
+    inset-inline-start: 48px;
+    max-inline-size: 390px;
+  }
+  .copy h2 {
+    font-size: 44px;
+  }
+  .copy > p:not(.label) {
+    font-size: 17px;
+  }
+  .rail {
+    inset-inline-start: 43%;
+    inline-size: 57%;
+  }
+  .products {
+    inset-inline-start: 43%;
+    inline-size: 57%;
+  }
+  .productsTrack {
+    padding-inline-start: 24px;
+  }
+  .product {
+    inline-size: 220px;
+    flex-basis: 220px;
+  }
+  .actions > a {
+    inset-inline-start: 48px;
+  }
+  :global(html[dir="rtl"]) .copy {
+    inset-inline-start: 48px;
+    inset-inline-end: auto;
+  }
+  :global(html[dir="rtl"]) .rail {
+    inset-inline: auto 43%;
+  }
+  :global(html[dir="rtl"]) .products {
+    inset-inline: auto 43%;
+  }
+  :global(html[dir="rtl"]) .actions > a {
+    inset-inline-start: 48px;
+    inset-inline-end: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    display: flex;
+    min-block-size: 817px;
+    flex-direction: column;
+    background: var(--bg-page);
+  }
+
+  .section::before,
+  .section::after {
+    display: none;
+  }
+
+  .copy {
+    position: relative;
+    inset: auto;
+    order: 1;
+    min-block-size: 231px;
+    padding: 56px 24px 8px;
+    gap: 16px;
+    background: var(--bg-page);
+  }
+
+  .copy h2 {
+    font-size: 28px;
+    line-height: 1.18;
+    letter-spacing: -0.8px;
+  }
+  .copy > p:not(.label) {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .categories {
+    display: none;
+  }
+
+  .scene {
+    position: relative;
+    inset: auto;
+    order: 2;
+    block-size: 460px;
+    flex: 0 0 460px;
+    overflow: hidden;
+    background:
+      linear-gradient(#060a1259, #060a1259),
+      url("/assets/figma/concept-2/locker-room-shop-preview.png") center / cover
+        no-repeat;
+  }
+
+  .rail {
+    inset-block-start: 70px;
+    inset-inline: 0;
+    inline-size: 100%;
+  }
+  .products {
+    inset: 0;
+    inline-size: 100%;
+    block-size: 460px;
+  }
+  .productsTrack {
+    gap: 0;
+    min-inline-size: calc(190px * 3 + 10px);
+    padding-inline: 10px 0;
+    padding-block-start: 46px;
+  }
+  .product {
+    inline-size: 190px;
+    block-size: 380px;
+    flex-basis: 190px;
+    opacity: 1;
+    transform: none;
+  }
+  .hanger {
+    inset-block-start: 12px;
+    inset-inline-start: 37px;
+    inline-size: 114px;
+    block-size: 50.9px;
+  }
+  .tagString {
+    inset-block-start: 300px;
+    inset-inline-start: 95px;
+  }
+  .productVisual {
+    inset-block-start: 38.76px;
+    inset-inline-start: -11px;
+    inline-size: 210px;
+    block-size: 210px;
+    mask-size: 148px 190px;
+    mask-position: 31px 12px;
+    -webkit-mask-size: 148px 190px;
+    -webkit-mask-position: 31px 12px;
+  }
+  .hoodie .productVisual {
+    inset-block-start: 36.66px;
+    inset-inline-start: -11px;
+    mask-size: 156px 182px;
+    mask-position: 27px 13px;
+    -webkit-mask-size: 156px 182px;
+    -webkit-mask-position: 27px 13px;
+  }
+  .jersey .productVisual {
+    inset-block-start: 38px;
+    inset-inline-start: -11px;
+    mask-size: 114px 197px;
+    mask-position: 48px 9px;
+    -webkit-mask-size: 114px 197px;
+    -webkit-mask-position: 48px 9px;
+  }
+  .productImage {
+    inline-size: 210px;
+    block-size: 210px;
+  }
+  .productTag {
+    inset-block-start: 300px;
+    inset-inline-start: 9.5px;
+    max-inline-size: 171px;
+    padding: 8px 10px;
+  }
+  .hoodie .productTag {
+    inset-inline-start: 38px;
+  }
+  .jersey .productTag {
+    inset-inline-start: 10px;
+  }
+  .productTag span {
+    font-size: 11px;
+  }
+  .productTag strong {
+    font-size: 14px;
+  }
+
+  .actions {
+    position: relative;
+    inset: auto;
+    order: 3;
+    display: flex;
+    block-size: 126px;
+    flex: 0 0 126px;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 16px 24px 56px;
+    background: var(--bg-page);
+    pointer-events: auto;
+  }
+
+  .actions > a {
+    position: static;
+    order: 1;
+  }
+  .dragChip {
+    position: static;
+    order: 2;
+    align-self: flex-start;
+    font-size: 12px;
+  }
+  .desktopDrag {
+    display: none;
+  }
+  .mobileDrag {
+    display: inline;
+  }
+  .ticks {
+    display: none;
+  }
+
+  :global(html[dir="rtl"]) .copy {
+    align-items: flex-start;
+    min-block-size: 240px;
+    text-align: end;
+  }
+  :global(html[dir="rtl"]) .copy h2 {
+    font-size: 25px;
+    line-height: 1.45;
+  }
+  :global(html[dir="rtl"]) .copy > p:not(.label) {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  :global(html[dir="rtl"]) .products {
+    inset-inline: 0;
+  }
+  :global(html[dir="rtl"]) .productsTrack {
+    padding-inline: 0 10px;
+  }
+  :global(html[dir="rtl"]) .productVisual {
+    inset-inline-start: -11px;
+  }
+  :global(html[dir="rtl"]) .hoodie .productVisual {
+    inset-inline-start: -11px;
+  }
+  :global(html[dir="rtl"]) .jersey .productVisual {
+    inset-inline-start: -11px;
+  }
+  :global(html[dir="rtl"]) .productTag {
+    inset-inline-start: 9.5px;
+    inset-inline-end: auto;
+  }
+  :global(html[dir="rtl"]) .hoodie .productTag {
+    inset-inline-start: 38px;
+    inset-inline-end: auto;
+  }
+  :global(html[dir="rtl"]) .jersey .productTag {
+    inset-inline-start: 10px;
+    inset-inline-end: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .product {
+    transition: none;
+  }
+}

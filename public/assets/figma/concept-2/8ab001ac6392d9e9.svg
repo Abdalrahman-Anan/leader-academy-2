@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Close">
+<rect x="0.5" y="0.5" width="55" height="55" rx="27.5" fill="#0C1322" fill-opacity="0.62"/>
+<rect x="0.5" y="0.5" width="55" height="55" rx="27.5" stroke="#2C3A58"/>
+<path id="X" d="M20 20L36 36M36 20L20 36" stroke-width="2" stroke-linecap="round" stroke="#EEF3FF"/>
+</g>
+</svg>

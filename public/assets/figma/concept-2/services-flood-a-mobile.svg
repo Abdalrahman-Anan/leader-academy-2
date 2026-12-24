@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1024.2" height="614.52" viewBox="0 0 1024.2 614.52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Floodlight glow" style="mix-blend-mode:screen">
+<ellipse cx="512.1" cy="307.26" rx="512.1" ry="307.26" fill="url(#paint0_radial_0_7)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_7" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512.1 307.26) scale(512.1 307.26)">
+<stop stop-color="#FFFFEB" stop-opacity="0.1"/>
+<stop offset="0.45" stop-color="#D9FF66" stop-opacity="0.035"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

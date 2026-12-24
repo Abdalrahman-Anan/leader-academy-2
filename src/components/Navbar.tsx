@@ -7,6 +7,8 @@ import {Link, usePathname} from '@/i18n/navigation';
 import {ButtonLink} from '@/components/design-system/button';
 import {Chip} from '@/components/design-system/chip';
 import {ThemeSwitcher} from '@/components/design-system/theme-switcher';
+import {CartTrigger} from '@/components/shop/cart/CartProvider';
+import StadiumMap from '@/components/stadium-map/StadiumMap';
 import styles from './Navbar.module.css';
 
 type ZoneKey = 'home' | 'about' | 'services' | 'classes' | 'trainers' | 'shop' | 'contact' | 'signIn';
@@ -37,6 +39,7 @@ export default function Navbar() {
   const [railOpen, setRailOpen] = useState(false);
   const [classesOpen, setClassesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
 
   useEffect(() => {
     setRailOpen(false);
@@ -109,10 +112,15 @@ export default function Navbar() {
                 <img src="/assets/figma/concept-2/logo.png" alt="" className={styles.logoMark} />
               </Link>
 
-              <Link href="/stadium-map" className={styles.mapButton} aria-label={t('mapLabel')}>
+              <button
+                type="button"
+                className={styles.mapButton}
+                aria-label={t('mapLabel')}
+                onClick={() => setMapOpen(true)}
+              >
                 <span className={styles.mapIcon} aria-hidden="true" />
                 <span className={styles.mapLabel}>{t('map')}</span>
-              </Link>
+              </button>
 
               <nav className={styles.zones} aria-label={t('label')}>
                 {zones.map((zone) => {
@@ -191,9 +199,9 @@ export default function Navbar() {
                 <span className={styles.langGlyph}>{languageGlyph}</span>
               </Link>
               <ThemeSwitcher />
-              <Link href="/cart" className={styles.iconButton} aria-label={t('cart')}>
+              <CartTrigger className={styles.iconButton} label={t('cart')}>
                 <span className={styles.hudCartIcon} aria-hidden="true" />
-              </Link>
+              </CartTrigger>
             </div>
             <ButtonLink href="/sign-in" locale={locale} variant="primary">
               {t('getStarted')}
@@ -215,14 +223,13 @@ export default function Navbar() {
             </Link>
             <Chip>{chipText}</Chip>
             <div className={styles.mobileActions}>
-              <Link
-                href="/cart"
+              <CartTrigger
                 className={styles.mobileActionButton}
-                aria-label={t('cart')}
+                label={t('cart')}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span className={styles.mobileCartIcon} aria-hidden="true" />
-              </Link>
+              </CartTrigger>
               <button
                 type="button"
                 className={`${styles.mobileActionButton} ${mobileMenuOpen ? styles.mobileActionActive : ''}`}
@@ -287,15 +294,22 @@ export default function Navbar() {
                 <img src={`/assets/figma/concept-2/nav-prev-${locale}.svg`} alt="" />
               </span>
             )}
-            <Link href="/stadium-map" className={styles.navNow} aria-label={t('mapLabel')}>
-              <span className={styles.navNowIcon} aria-hidden="true" />
-            </Link>
+            <button
+              type="button"
+              className={styles.navNow}
+              aria-label={t('mapLabel')}
+              onClick={() => setMapOpen(true)}
+            >
+              <span className={styles.navNowIcon} style={iconMask(activeZone.icon)} aria-hidden="true" />
+            </button>
             <Link href={nextHref} className={styles.navControl} aria-label={t('next')}>
               <img src={`/assets/figma/concept-2/nav-next-${locale}.svg`} alt="" />
             </Link>
           </div>
         </nav>
       </div>
+
+      <StadiumMap open={mapOpen} onClose={() => setMapOpen(false)} />
     </>
   );
 }

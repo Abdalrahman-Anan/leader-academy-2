@@ -1,0 +1,32 @@
+.reveal {
+  position: relative;
+}
+
+.reveal > * {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal[data-shown='true'] > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1.1s var(--motion-easing),
+    transform 1.1s var(--motion-easing);
+}
+
+/* Keep content readable when scripting is unavailable. */
+@media (scripting: none) {
+  .reveal > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

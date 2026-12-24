@@ -1,0 +1,78 @@
+.root {
+  inline-size: 100%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chip {
+  padding: 11px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-primary);
+  font: 400 var(--type-en-body-small-size) / var(--type-en-body-small-line) var(--font-en-body);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-button-duration) var(--motion-easing),
+    border-color var(--motion-button-duration) var(--motion-easing),
+    color var(--motion-button-duration) var(--motion-easing);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent-default);
+  background: var(--accent-default);
+  color: var(--accent-on);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent-default);
+  outline-offset: 2px;
+}
+
+.status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:global(html[dir="rtl"]) .chip {
+  font-family: var(--font-ar);
+  font-size: var(--type-ar-body-small-size);
+  line-height: var(--type-ar-body-small-line);
+  text-align: start;
+}
+
+@media (max-width: 767px) {
+  .chips {
+    flex-wrap: nowrap;
+    margin-inline: -24px;
+    padding: 3px 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+
+  :global(html[dir="rtl"]) .chip {
+    line-height: var(--type-ar-body-small-line);
+  }
+}

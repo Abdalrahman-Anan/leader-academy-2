@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1075.2" height="190" viewBox="0 0 1075.2 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pitch glow" style="mix-blend-mode:screen">
+<ellipse cx="537.6" cy="95" rx="537.6" ry="95" fill="url(#paint0_radial_0_14)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_14" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(537.6 95) scale(537.6 95)">
+<stop stop-color="#FFFFEB" stop-opacity="0.06"/>
+<stop offset="0.45" stop-color="#D9FF66" stop-opacity="0.021"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,428 @@
+.section {
+  padding: 0 64px 110px;
+}
+
+.board {
+  inline-size: 100%;
+  overflow: clip;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  border-spacing: 0;
+  background: var(--bg-surface);
+  text-align: start;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 360px 60px 120px;
+  align-items: center;
+  column-gap: 24px;
+  padding-inline: 28px;
+}
+
+.head {
+  min-block-size: 49px;
+  background: var(--bg-raised);
+}
+
+.head th {
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-align: start;
+  text-transform: uppercase;
+}
+
+.row {
+  min-block-size: 87px;
+  border-block-start: 1px solid var(--border-default);
+  transition: opacity 0.7s var(--motion-easing), background-color 0.7s var(--motion-easing);
+}
+
+.activeRow {
+  background: var(--accent-glow);
+}
+
+.flipping {
+  opacity: 0.6;
+  transition: opacity 0.2s cubic-bezier(0.55, 0, 0.9, 0.5), background-color 0.7s var(--motion-easing);
+}
+
+.timeCell,
+.classCell,
+.detailsCell,
+.numberCell,
+.statusCell {
+  min-inline-size: 0;
+}
+
+.timeCell {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+}
+
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.digits {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.flap {
+  position: relative;
+  display: grid;
+  inline-size: 34px;
+  block-size: 46px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-page);
+}
+
+.digit,
+.digitActive {
+  color: var(--text-primary);
+  font: 500 26px / 1 var(--font-en-display);
+  letter-spacing: -0.01em;
+  transition: opacity 0.2s cubic-bezier(0.55, 0, 0.9, 0.5), color 0.7s var(--motion-easing);
+}
+
+.digitActive {
+  color: var(--text-accent);
+}
+
+.flipping .digit {
+  opacity: 0;
+}
+
+.seam {
+  position: absolute;
+  inset-inline: -1px;
+  inset-block-start: 50%;
+  block-size: 1px;
+  background: #00000080;
+  transform: translateY(-50%);
+}
+
+.colon {
+  color: var(--text-muted);
+  font: 500 26px / 1 var(--font-en-display);
+}
+
+.period {
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+}
+
+.classCell {
+  color: var(--text-primary);
+  font: 500 18px / 1.3 var(--font-en-display);
+  letter-spacing: -0.005em;
+}
+
+.detailsCell {
+  color: var(--text-muted);
+  font: 400 14px / 1.55 var(--font-en-body);
+  white-space: nowrap;
+}
+
+.numberCell {
+  color: var(--text-muted);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+}
+
+.statusCell {
+  color: var(--text-muted);
+  font: 400 14px / 1.55 var(--font-en-body);
+}
+
+.now {
+  display: inline-flex;
+  min-block-size: 33px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--status-live);
+  border-radius: var(--radius-chip);
+  color: var(--text-primary);
+  background: var(--status-live);
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+  letter-spacing: var(--type-en-label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.now img {
+  display: block;
+  flex: 0 0 6px;
+  inline-size: 6px;
+  block-size: 6px;
+}
+
+.mobileMeta {
+  display: none;
+}
+
+:global(html[dir='rtl']) .head th {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .detailsCell {
+  font: 400 13px / 1.75 var(--font-ar);
+  white-space: nowrap;
+}
+
+:global(html[dir='rtl']) .classCell {
+  font: 500 18px / 1.3 var(--font-ar);
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .numberCell {
+  font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+}
+
+:global(html[dir='rtl']) .period {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .now {
+  font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:global(html[dir='rtl']) .statusCell {
+  font-family: var(--font-en-body);
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section {
+    padding-inline: clamp(32px, 5vw, 48px);
+    padding-block-end: 72px;
+  }
+
+  .board {
+    display: block;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .head {
+    display: none;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+  }
+
+  .row {
+    display: flex;
+    min-block-size: 150px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--border-default);
+    border-radius: 18px;
+    background: var(--bg-surface);
+  }
+
+  .activeRow {
+    border-color: var(--accent-default);
+    background: var(--accent-glow);
+  }
+
+  .timeCell {
+    justify-content: space-between;
+  }
+
+  .mobileMeta {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mobileNumber {
+    color: var(--text-muted);
+    font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+    letter-spacing: var(--type-en-label-tracking);
+    white-space: nowrap;
+  }
+
+  .numberCell,
+  .statusCell {
+    display: none;
+  }
+
+  .classCell {
+    font-size: 16px;
+  }
+
+  .detailsCell {
+    white-space: normal;
+  }
+
+  .flap {
+    inline-size: 30px;
+    block-size: 40px;
+    border-radius: 5px;
+  }
+
+  .digit,
+  .digitActive,
+  .colon {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 8px 24px 56px;
+  }
+
+  .board {
+    display: block;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .head {
+    display: none;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .row {
+    display: flex;
+    min-block-size: 137px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--border-default);
+    border-radius: 18px;
+    background: var(--bg-surface);
+  }
+
+  .activeRow {
+    border-color: var(--accent-default);
+    background: var(--accent-glow);
+  }
+
+  .timeCell {
+    justify-content: space-between;
+    inline-size: 100%;
+  }
+
+  .mobileMeta {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mobileNumber {
+    color: var(--text-muted);
+    font: 500 var(--type-en-label-size) / var(--type-en-label-line) var(--font-en-label);
+    letter-spacing: var(--type-en-label-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .numberCell,
+  .statusCell {
+    display: none;
+  }
+
+  .classCell {
+    font-size: 16px;
+  }
+
+  .detailsCell {
+    color: var(--text-muted);
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .flap {
+    inline-size: 26px;
+    block-size: 36px;
+    border-radius: 5px;
+  }
+
+  .digits {
+    gap: 3px;
+  }
+
+  .clock {
+    gap: 3px;
+  }
+
+  .digit,
+  .digitActive,
+  .colon {
+    font-size: 20px;
+  }
+
+  .seam {
+    display: none;
+  }
+
+  :global(html[dir='rtl']) .mobileNumber {
+    font: 500 var(--type-ar-label-size) / var(--type-ar-label-line) var(--font-ar);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  :global(html[dir='rtl']) .classCell {
+    inline-size: 100%;
+    font: 500 16px / 1.3 var(--font-ar);
+    text-align: start;
+  }
+
+  :global(html[dir='rtl']) .detailsCell {
+    inline-size: 100%;
+    font: 400 13px / 1.75 var(--font-ar);
+    text-align: start;
+  }
+
+  :global(html[dir='rtl']) .mobileMeta {
+    flex-direction: row-reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .digit,
+  .digitActive {
+    transition: none;
+  }
+}

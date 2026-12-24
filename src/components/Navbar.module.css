@@ -80,6 +80,9 @@
   background: transparent;
   color: var(--text-primary);
   text-decoration: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .mapIcon {
@@ -646,6 +649,10 @@
   inline-size: 50px;
   block-size: 50px;
   text-decoration: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
 }
 
 .navNowIcon {
@@ -653,8 +660,12 @@
   inline-size: 26px;
   block-size: 26px;
   background-color: var(--text-accent);
-  -webkit-mask: url('/assets/figma/concept-2/nav-home.svg') center / contain no-repeat;
-  mask: url('/assets/figma/concept-2/nav-home.svg') center / contain no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {

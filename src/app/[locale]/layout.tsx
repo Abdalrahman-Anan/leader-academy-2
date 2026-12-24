@@ -5,6 +5,9 @@ import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {ThemeProvider} from '@/components/design-system/theme-provider';
+import {CartProvider} from '@/components/shop/cart/CartProvider';
+import FinalCta from '@/components/layout/FinalCta';
+import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/Navbar';
 import {localeDirections, routing} from '@/i18n/routing';
 import '../globals.css';
@@ -35,7 +38,7 @@ const readexPro = Readex_Pro({
 
 const roboto = Roboto({
   subsets: ['latin', 'symbols'],
-  weight: ['400'],
+  weight: ['400', '700'],
   variable: '--font-roboto'
 });
 
@@ -69,8 +72,14 @@ export default async function LocaleLayout({children, params}: {
       <body>
         <NextIntlClientProvider>
           <ThemeProvider>
+            <CartProvider>
             <Navbar />
-            <div className="page-shell">{children}</div>
+            <div className="page-shell">
+              {children}
+              <FinalCta />
+              <Footer />
+            </div>
+            </CartProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

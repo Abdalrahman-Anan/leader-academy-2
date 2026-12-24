@@ -1,0 +1,89 @@
+.section {
+  position: relative;
+  display: grid;
+  min-block-size: 640px;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+.scene,
+.scrim,
+.ticksDesktop,
+.ticksMobile {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.scene { object-fit: cover; opacity: .72; }
+
+.scrim {
+  background: linear-gradient(to bottom, #060a1233, #060a1299 55%, #060a12f2);
+}
+
+.ticksDesktop,
+.ticksMobile { inset: 28px; inline-size: calc(100% - 56px); block-size: calc(100% - 56px); pointer-events: none; }
+.ticksMobile { display: none; }
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-inline-size: 900px;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-inline: 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity .9s var(--motion-easing), transform .9s var(--motion-easing);
+}
+
+.section[data-shown='true'] .content { opacity: 1; transform: none; }
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-accent);
+  font: 500 12px/1.4 var(--font-en-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.label span { inline-size: 8px; block-size: 8px; border-radius: 2px; background: var(--accent-default); }
+
+.content h2 {
+  max-inline-size: 900px;
+  margin: 0;
+  color: var(--text-primary);
+  font: 600 52px/1.1 var(--font-en-display);
+  letter-spacing: -1.5px;
+}
+
+.subtitle { margin: 0; color: var(--text-muted); font: 400 19px/1.6 var(--font-en-body); }
+
+:global(html[dir='rtl']) .label { flex-direction: row-reverse; font-family: var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .content h2 { font: 600 42px/1.42 var(--font-ar); letter-spacing: 0; }
+:global(html[dir='rtl']) .subtitle { font: 400 17px/1.8 var(--font-ar); }
+
+@media (max-width: 1023px) {
+  .section { min-block-size: 600px; }
+}
+
+@media (max-width: 767px) {
+  .section { min-block-size: 560px; }
+  .ticksDesktop { display: none; }
+  .ticksMobile { display: block; inset: 16px; inline-size: calc(100% - 32px); block-size: calc(100% - 32px); }
+  .content { gap: 18px; }
+  .content h2 { font-size: 28px; line-height: 1.18; letter-spacing: -.8px; }
+  .subtitle { font-size: 16px; }
+  :global(html[dir='rtl']) .content h2 { font-size: 25px; line-height: 1.45; }
+  :global(html[dir='rtl']) .subtitle { font-size: 15px; line-height: 1.8; }
+}
+
+@media (prefers-reduced-motion: reduce) { .content { transition: none; } }

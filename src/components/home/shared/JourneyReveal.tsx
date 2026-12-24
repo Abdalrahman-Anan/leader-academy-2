@@ -4,7 +4,7 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import styles from './Journeys.module.css';
 
 export default function JourneyReveal({chapter, children, titleId}: {
-  chapter: 1 | 2;
+  chapter: 1 | 2 | 3 | 4;
   children: ReactNode;
   titleId: string;
 }) {

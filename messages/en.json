@@ -1,4 +1,39 @@
 {
+  "Cart": {
+    "title": "YOUR CART",
+    "close": "Close cart",
+    "empty": "Your cart is empty.",
+    "browse": "Browse shop",
+    "size": "Size",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping calculated at checkout",
+    "checkout": "Checkout",
+    "continue": "Continue shopping"
+  },
+  "ProductDetail": {
+    "backToShop": "Back to Shop",
+    "lockerLabel": "LOCKER ROOM / No.{number}",
+    "jerseyDescription": "A fully sublimated, breathable jersey and matching dry-fit mesh shorts provide freedom on every training day and match.",
+    "size": "Size",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "add": "Add to cart",
+    "buy": "Buy now",
+    "related": "YOU MAY ALSO LIKE",
+    "support": "Protective & Goalkeeper Gear  ·  Home & Individual Training Equipment",
+    "addNamed": "Add {name} to cart",
+    "addedNamed": "{name} added to cart",
+    "cartTitle": "YOUR CART",
+    "closeCart": "Close cart",
+    "emptyCart": "Your cart is empty.",
+    "remove": "Remove",
+    "total": "Total"
+  },
   "Navigation": {
     "label": "Main navigation",
     "skip": "Skip to content",
@@ -99,5 +134,439 @@
         "description": "Refine advanced technique, tactical execution, and match performance through structured football coaching."
       }
     }
+  },
+  "ServicesHero": {
+    "chip": "LEADER ACADEMY — 2023",
+    "title": "SPECIALIZED TRAINING FOR EVERY AGE GROUP",
+    "body": "Coaches, classes and programs designed around your goals, for every age.",
+    "trainers": "Meet the trainers",
+    "services": "View Services"
+  },
+  "ServiceDetail": {
+    "backToServices": "Back to Services",
+    "chip": "LEADER ACADEMY — 2023",
+    "ballBody": "Build confident control and technique.",
+    "book": "Book a class",
+    "timetable": "View timetable",
+    "overview": "Service overview",
+    "ballDescription": "Develop close control, passing, and first touch through progressive football coaching tailored to your experience.",
+    "ballMobileDescription": "Develop close control, passing, and first touch through progressive training suited to your level.",
+    "learn": "WHAT YOU WILL LEARN",
+    "firstTouch": "First touch and close control",
+    "passing": "Passing accuracy with both feet",
+    "dribbling": "Dribbling in tight spaces",
+    "confidence": "Confidence on the ball under pressure",
+    "sessionLabel": "SESSION",
+    "sessionValue": "60 min",
+    "weeklyLabel": "WEEKLY",
+    "weeklyValue": "3 sessions",
+    "agesLabel": "AGES",
+    "agesValue": "10–12",
+    "levelLabel": "LEVEL",
+    "levelValue": "All levels",
+    "otherPathways": "OTHER PATHWAYS",
+    "viewNamed": "View more about {name}"
+  },
+  "ServicesPathways": {
+    "label": "OUR PATHWAYS",
+    "title": "FOOTBALL PATHWAYS FOR EVERY PLAYER",
+    "gender": "Choose a team",
+    "men": "Men",
+    "women": "Women",
+    "agesLabel": "Ages:",
+    "selectPathway": "Select {title}",
+    "more": "View More",
+    "cards": {
+      "ball": {
+        "level": "ALL LEVELS",
+        "ageRange": "10–12",
+        "title": "BALL MASTERY",
+        "tagline": "Build confident control and technique",
+        "description": "Develop close control, passing, and first touch through progressive football coaching tailored to your experience."
+      },
+      "intel": {
+        "level": "INTERMEDIATE",
+        "ageRange": "13–15",
+        "title": "GAME INTELLIGENCE",
+        "tagline": "Read the game and make better decisions",
+        "description": "Build football awareness, movement off the ball, and quick decision-making through coached drills and small-sided play."
+      },
+      "match": {
+        "level": "ELITE",
+        "ageRange": "16–18",
+        "title": "MATCH READINESS",
+        "tagline": "Prepare for the pace of competition",
+        "description": "Practice football-specific movement, positioning, and match preparation in a supportive training environment."
+      },
+      "elite": {
+        "level": "ADVANCED",
+        "ageRange": "19–21",
+        "title": "ELITE PERFORMANCE",
+        "tagline": "Take your football performance further",
+        "description": "Refine advanced technique, tactical execution, and match performance through structured football coaching."
+      }
+    }
+  },
+  "ClassesHero": {
+    "label": "FOOTBALL TRAINING",
+    "title": "FOOTBALL CLASSES FOR EVERY PLAYER",
+    "body": "Choose football training that focuses on skills, tactical awareness, match fitness and player development.",
+    "gender": "Choose a team",
+    "men": "Men",
+    "women": "Women"
+  },
+  "ClassesBoard": {
+    "sectionLabel": "Classes tactics board",
+    "pitchLabel": "Interactive football pitch",
+    "classListLabel": "Choose a class",
+    "selectClass": "Select class {number}: {title}",
+    "ticket": "<brand>LA</brand> · PASS",
+    "number": "No.<index>{number}</index>",
+    "agesLabel": "AGES",
+    "levelLabel": "LEVEL",
+    "schedule": "VIEW SCHEDULE",
+    "classes": {
+      "ball": {"title": "BALL MASTERY", "ages": "10–12", "level": "ALL LEVELS"},
+      "intelligence": {"title": "GAME INTELLIGENCE", "ages": "13–15", "level": "INTERMEDIATE"},
+      "readiness": {"title": "MATCH READINESS", "ages": "16–18", "level": "ELITE"},
+      "elite": {"title": "ELITE PERFORMANCE", "ages": "19–21", "level": "ADVANCED"}
+    }
+  },
+  "Timetable": {
+    "label": "WEEKLY PLAN",
+    "title": "FOOTBALL TIMETABLE",
+    "gender": "Choose a team",
+    "men": "Men",
+    "women": "Women",
+    "ageLabel": "Choose an age group",
+    "age": {
+      "all": "All age groups",
+      "10-12": "Ages 10–12",
+      "13-15": "Ages 13–15",
+      "16-18": "Ages 16–18",
+      "19-21": "Ages 19–21"
+    },
+    "weekLabel": "Week navigation",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "daysLabel": "Choose a day",
+    "selectDay": "Select {day}, {date}",
+    "timelineLabel": "Daily session timeline from 6 AM to 10 PM",
+    "timelineSummary": "{count, plural, one {# session shown} other {# sessions shown}}. {now}",
+    "am": "AM",
+    "pm": "PM",
+    "now": "NOW",
+    "boardLabel": "Football class departure board",
+    "columns": {"time": "TIME", "class": "CLASS", "details": "DETAILS", "number": "No.", "status": "STATUS"},
+    "mobileNumber": "No.<index>{number}</index>",
+    "sessions": {
+      "skills": {"title": "Football Skills & Technique", "details": "60 min · All levels · Ages: <age>10–12</age>"},
+      "fitness": {"title": "Football Fitness", "details": "60 min · All levels · Ages: <age>13–15</age>"},
+      "movement": {"title": "Football Movement & Exploration", "details": "60 min · All levels · Ages: <age>16–18</age>"},
+      "performance": {"title": "Football Match Performance", "details": "60 min · All levels · Ages: <age>19–21</age>"}
+    }
+  },
+  "Journey03": {
+    "label": "TRAIN FOR THE GAME",
+    "title": "WEEKLY CLASS SCHEDULE",
+    "subhead": "A WEEK OF FOOTBALL DEVELOPMENT",
+    "live": "Live schedule",
+    "days": ["SAT", "SUN", "MON", "TUE", "WED", "THU", "FRI"],
+    "classes": ["Ball Control & First Touch", "Football Conditioning", "Football Movement & Agility", "Football Skills"],
+    "body": "Train throughout the week with football coaching focused on ball skills, tactical awareness, match fitness, and performance.",
+    "statClasses": "classes every week",
+    "statHours": "hours of training",
+    "statDays": "Training days a week",
+    "cta": "View full timetable"
+  },
+  "Journey04": {
+    "label": "WHY US",
+    "title": "WHY LEADER ACADEMY IS YOUR IDEAL PARTNER",
+    "reasons": [
+      {"title": "PERSONALIZED TRAINING", "body": "Workout plans designed for your goals, so every session moves you forward."},
+      {"title": "FLEXIBLE SCHEDULES", "body": "Early morning to late night classes — pick the time that fits your life."},
+      {"title": "EXPERT COACHES", "body": "Certified trainers and nutrition guidance to support lasting results."},
+      {"title": "MEMBERSHIP PLANS", "body": "Flexible packages with class access — buy online and start training."}
+    ]
+  },
+  "Membership": {
+    "label": "MEMBERSHIP",
+    "title": "FLEXIBLE PLANS FOR EVERY BUDGET",
+    "subtitle": "Choose a membership package and start training.",
+    "duration": "Plan duration",
+    "playerCount": "Number of players",
+    "durations": ["1 month", "3 months", "6 months", "1 year"],
+    "players": ["Individual", "2 siblings", "3 siblings"],
+    "plans": [
+      {"name": "BASIC", "description": "Start a regular training routine with club access and basic support.", "features": ["Access to pitch facilities and fitness area during designated hours.", "Attendance at group skill training sessions (2 times a week).", "Basic training kit (shirt and shorts).", "Initial physical assessment upon registration."]},
+      {"name": "PRO", "description": "Train with a varied plan and enhanced guidance for faster progress.", "features": ["Unlimited access to club facilities and training pitches.", "Attendance at intensive group training sessions (4 times a week).", "Specialized technical skills, tactical, and fitness sessions.", "Two complete training kits + official club sports bag.", "Bimonthly progress evaluations."]},
+      {"name": "ELITE", "description": "A comprehensive performance package including personalized training.", "features": ["1-on-1 personal training sessions with a certified coach.", "Priority pitch booking and full access to all open/advanced classes.", "Full official club kit + smart water bottle and branded towel.", "Personalized nutrition coaching with a sports nutritionist.", "Recovery sessions, physical therapy, and sports massage."]}
+    ],
+    "badge": "LA · PASS",
+    "recommended": "Recommended",
+    "total": "total",
+    "features": "FEATURES",
+    "durationChip": "{duration}-month plan",
+    "yearChip": "1-year plan",
+    "playersChip": "{count} players included",
+    "playerChip": "1 player included",
+    "currency": "⃁",
+    "getStarted": "Get Started",
+    "previousPlan": "Previous plan",
+    "nextPlan": "Next plan",
+    "slide": "Plan {number} of 3"
+  },
+  "AboutHero": {
+    "label": "ABOUT LEADER ACADEMY",
+    "title": "EMPOWERING YOUR PROFESSIONAL JOURNEY",
+    "body": "Leader Academy is designed to empower your professional journey by providing a supportive community, personalized training plans, and access to the best clubs in the Kingdom. Our mission is to help you achieve your goals and build a career that you're proud of.",
+    "start": "Start Now",
+    "chip": "A three-year contract with Al‑Shabab",
+    "photoAlt": "A young player and a club official shaking hands after signing a professional contract"
+  },
+  "AboutCoreValues": {
+    "label": "OUR VALUES",
+    "title": "OUR CORE VALUES",
+    "values": [
+      {"title": "COMMUNITY", "description": "Building a culture of belonging and encouraging every member."},
+      {"title": "INCLUSIVITY", "description": "Offering a space where everyone feels welcome and respected."},
+      {"title": "INNOVATION", "description": "Delivering modern training methods and technology."},
+      {"title": "PERSONALIZATION", "description": "Shaping programs around each member's goals."}
+    ]
+  },
+  "AboutAchievements": {
+    "label": "REAL MILESTONES",
+    "title": "OUR ACHIEVEMENTS",
+    "archive": "ARCHIVE",
+    "brand": "LA",
+    "category": ["CHAMPIONSHIP RESULT", "CHAMPIONSHIP RESULT", "PROFESSIONAL MILESTONE", "PLAYER DEVELOPMENT", "ACADEMY RECOGNITION", "MEMBER SUCCESS", "TEAM ACHIEVEMENT", "COMMUNITY IMPACT"],
+    "cards": ["First place on the podium", "A second-place finish at the youth championship", "A three-year contract with Al‑Shabab", "Three players selected for regional trials", "Recognized for outstanding player development", "A season of personal bests", "An unbeaten run through the season", "Bringing the community together through sport"],
+    "counterFirst": "No.01",
+    "counterLater": "No.05",
+    "counterEnd": "No.08",
+    "mobileCounter": "01 / 08",
+    "swipe": "← SWIPE →",
+    "previous": "Previous achievement view",
+    "next": "Next achievement view",
+    "cardsLabel": "Academy achievements"
+  },
+  "AboutTrainingVideo": {
+    "title": "TRAINING THAT MOVES YOU FORWARD",
+    "body": "Discover the energy of training, guidance and community inside Leader Academy.",
+    "play": "▶  PLAY",
+    "openVideo": "Open training video",
+    "dialogTitle": "Training video",
+    "close": "Close video",
+    "videoArea": "Video area. Add the training video here."
+  },
+  "AboutCoaches": {
+    "label": "OUR COACHES",
+    "title": "MEET THE EXPERT",
+    "introTitle": "TRAIN WITH THE BEST",
+    "introBody": "Meet all our coaches and choose the best fit for your goals.",
+    "seeMore": "See more",
+    "coaches": ["Control Coach", "Fitness Coach", "Tactical Coach"],
+    "coachesLabel": "Our coaching team"
+  },
+  "TrainersHero": {
+    "label": "LEADER TEAM",
+    "title": "MEET YOUR TRAINERS",
+    "body": "Get to know our trainers, their experience, qualifications and specializations."
+  },
+  "TrainersTunnel": {
+    "sectionLabel": "Meet the trainers",
+    "coachesLabel": "Trainers",
+    "carouselLabel": "Trainer selection",
+    "selectCoach": "Select {name}",
+    "goToCoach": "Go to coach {number}: {name}",
+    "next": "Next coach",
+    "previous": "Previous coach",
+    "chip": "Control · Tactics · Fitness",
+    "coaches": {
+      "strength": {"name": "Faisal Al-Harbi", "role": "BALL CONTROL COACH"},
+      "cardio": {"name": "Saad Al-Qahtani", "role": "TACTICAL COACH"},
+      "mobility": {"name": "Khalid Al-Otaibi", "role": "FITNESS COACH"}
+    },
+    "facts": {
+      "experience": {"label": "EXPERIENCE", "value": "7+ years coaching football"},
+      "qualifications": {"label": "QUALIFICATIONS", "value": "AFC \"B\" Licence · Football Fitness Certified"},
+      "specialization": {"label": "SPECIALIZATION", "value": "Match fitness & injury prevention"}
+    }
+  },
+  "LockerRoom": {
+    "label": "ACADEMY SHOP",
+    "title": "GEAR UP FOR YOUR NEXT SESSION",
+    "description": "Explore a few player favorites from our football apparel and training collection.",
+    "shop": "Shop all products",
+    "dragDesktop": "DRAG THE RAIL  ←  →",
+    "dragMobile": "DRAG ←  →",
+    "currency": "⃁",
+    "categories": [
+      "Apparel & Official Uniforms",
+      "Protective & Goalkeeper Gear",
+      "Home & Individual Training Equipment"
+    ],
+    "products": [
+      {"name": "Competition Training Jacket", "price": "152.90"},
+      {"name": "2026 City Hoodie", "price": "484.32"},
+      {"name": "Custom Soccer Jersey Set", "price": "80.51"}
+    ],
+    "railLabel": "Featured academy shop products"
+  },
+  "ShopHero": {
+    "label": "THE LEADER ACADEMY SHOP",
+    "titleFirst": "GEAR UP.",
+    "titleMiddle": "SHOW UP.",
+    "titleLast": "LEAD.",
+    "meta1": "Official products",
+    "meta2": "Ready for training days"
+  },
+  "ShopFilter": {
+    "label": "Shop by category",
+    "results": "{count, plural, one {# product shown} other {# products shown}}",
+    "all": "All products",
+    "apparel": "Apparel & Official Uniforms",
+    "bags": "Bags & Carrying Storage",
+    "protective": "Protective & Goalkeeper Gear",
+    "home": "Home & Individual Training Equipment"
+  },
+  "ShopLockerRail": {
+    "label": "Featured academy shop products",
+    "hint": "DRAG THE RAIL ← → · TAP AN ITEM",
+    "previous": "Previous products",
+    "next": "Next products",
+    "goTo": "Go to product {number}",
+    "jacket": "Competition Training Jacket",
+    "hoodie": "2026 City Hoodie",
+    "jersey": "Custom Soccer Jersey Set",
+    "bag1": "Soccer Backpack with Ball Holder",
+    "bag2": "Multi-Compartment Sports Backpack",
+    "bag3": "Football Boot Bag"
+  },
+  "ShopEquipmentShelf": {
+    "label": "THE COLLECTION",
+    "title": "FIND YOUR NEXT FAVORITE",
+    "support": "Protective & Goalkeeper Gear · Home & Individual Training Equipment",
+    "specialPrice": "SPECIAL PRICE",
+    "empty": "No equipment on the shelf in this category.",
+    "gloves": "Junior Goalkeeper Gloves",
+    "shinGuards": "Youth Padded Shin Guards",
+    "socks": "Non-Slip Grip Socks",
+    "ladder": "Speed & Footwork Agility Ladder",
+    "goalNet": "Portable Soccer Goal Net",
+    "targetNet": "Precision Football Target Net"
+  },
+  "StadiumMap": {
+    "label": "STADIUM MAP",
+    "heading": "WHERE TO NEXT?",
+    "sentence": "Pick a zone — the camera flies you there.",
+    "close": "Close",
+    "language": "Switch language",
+    "switchToArabic": "عَرَبِي",
+    "switchToEnglish": "English",
+    "zonesLabel": "Stadium map zones",
+    "zones": {
+      "home": {"page": "Home", "zone": "Kick-off"},
+      "about": {"page": "About", "zone": "Clubhouse"},
+      "services": {"page": "Services", "zone": "Training ground"},
+      "classes": {"page": "Classes", "zone": "Tactics room"},
+      "timetable": {"page": "Timetable", "zone": "Scoreboard"},
+      "trainers": {"page": "Trainers", "zone": "Players' tunnel"},
+      "shop": {"page": "Shop", "zone": "Locker room"},
+      "contact": {"page": "Contact", "zone": "Press room"},
+      "signIn": {"page": "Sign in", "zone": "The gate"}
+    }
+  },
+  "FinalCta": {
+    "label": "LEADER ACADEMY",
+    "title": "READY TO KICK THINGS OFF WITH LEADER ACADEMY?",
+    "subtitle": "Reserve your spot today",
+    "join": "JOIN NOW"
+  },
+  "Footer": {
+    "brandDescription": "Leader Academy established 2023.",
+    "explore": "Explore",
+    "about": "About",
+    "services": "Services",
+    "classes": "Classes",
+    "team": "Meet the Team",
+    "shop": "Shop",
+    "contact": "Contact Information",
+    "addressOne": "Startup Hub, Diriyah,",
+    "addressTwo": "Riyadh, Saudi Arabia",
+    "help": "Need any help?",
+    "newsletter": "Sign up for our newsletter",
+    "newsletterIntro": "Get class updates, offers, and gym news in your inbox.",
+    "emailPlaceholder": "Enter Email Address",
+    "emailLabel": "Email address",
+    "subscribe": "Subscribe",
+    "agree": "I agree to receive updates and accept the Privacy Policy.",
+    "agreeLabel": "Agree to receive updates and accept the Privacy Policy",
+    "legal": "© 2026 Anan Sustainability. All rights reserved   ·   Terms & Conditions   ·   Privacy Policy",
+    "socialLabel": "Social media",
+    "paymentLabel": "Accepted payment methods",
+    "paymentMethods": ["Visa", "Mastercard", "Apple Pay", "mada", "Amex"]
+  },
+  "Contact": {
+    "label": "LET'S TALK",
+    "heading": "START YOUR JOURNEY",
+    "support": "Tell us what you want to achieve. Our team will help you choose the right path.",
+    "registrationLabel": "PLAYER REGISTRATION",
+    "cardMarker": "LA · CARD",
+    "fullNameLabel": "FULL NAME*",
+    "fullNamePlaceholder": "Your full name",
+    "phoneLabel": "PHONE NUMBER*",
+    "phonePlaceholder": "+966 5X XXX XXXX",
+    "emailLabel": "EMAIL ADDRESS*",
+    "emailPlaceholder": "you@example.com",
+    "messageLabel": "HOW CAN WE HELP*?",
+    "messagePlaceholder": "Tell us about your goals…",
+    "sendButton": "Send message",
+    "phoneChannelLabel": "PHONE",
+    "phoneChannelValue": "+966 57 360 9846",
+    "emailChannelLabel": "EMAIL",
+    "emailChannelValue": "info@anansky.net",
+    "locationChannelLabel": "LOCATION",
+    "locationChannelValue": "Riyadh, Saudi Arabia",
+    "socialFacebook": "Facebook",
+    "socialInstagram": "Instagram",
+    "socialYouTube": "YouTube",
+    "socialTikTok": "TikTok",
+    "requiredError": "This field is required.",
+    "phoneError": "Enter a valid Saudi phone number.",
+    "emailError": "Enter a valid email address."
+  },
+  "SignInGate": {
+    "label": "LEADER ACADEMY",
+    "headingFirst": "TRAIN WITH PURPOSE.",
+    "headingSecond": "GROW WITH CONFIDENCE.",
+    "tabSignIn": "Sign in",
+    "tabCreate": "Create account",
+    "eyebrowSignIn": "WELCOME BACK",
+    "titleSignIn": "SIGN IN",
+    "eyebrowCreate": "JOIN THE ACADEMY",
+    "titleCreate": "CREATE ACCOUNT",
+    "labelEmail": "Email address",
+    "placeholderEmail": "you@example.com",
+    "labelPassword": "Password",
+    "placeholderPassword": "Enter your password",
+    "labelFullName": "Full name",
+    "placeholderFullName": "Your full name",
+    "labelConfirmPassword": "Confirm password",
+    "placeholderConfirmPassword": "Re-enter your password",
+    "forgotPassword": "Forgot password?",
+    "hintPassword": "Use at least 8 characters.",
+    "buttonSignIn": "Sign in",
+    "buttonCreate": "Create account",
+    "footerHelp": "Need help? Contact us",
+    "footerSwitchCreate": "Create account",
+    "footerSwitchSignIn": "Sign in",
+    "grantedEyebrow": "ACCESS GRANTED",
+    "grantedHeading": "WELCOME BACK",
+    "grantedSentence": "Gate 09 is open — enjoy your session.",
+    "errorRequired": "This field is required.",
+    "errorEmail": "Enter a valid email address.",
+    "errorPasswordMin": "Use at least 8 characters.",
+    "errorPasswordMatch": "Passwords do not match."
   }
 }

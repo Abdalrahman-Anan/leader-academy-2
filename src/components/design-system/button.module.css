@@ -101,6 +101,10 @@
   opacity: 0;
 }
 
+.button.primary .arrowDefault {
+  opacity: 1;
+}
+
 :global(:root[data-theme='Day']) .arrowDay {
   opacity: 1;
 }
@@ -116,6 +120,15 @@
 
 :global(:root[data-theme='Day']) .ghost:hover .arrowDayHover {
   opacity: 1;
+}
+
+.button.button[data-surface='dark'] .arrowDefault {
+  opacity: 1;
+}
+
+.button.button[data-surface='dark'] .arrowDay,
+.button.button[data-surface='dark'] .arrowDayHover {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

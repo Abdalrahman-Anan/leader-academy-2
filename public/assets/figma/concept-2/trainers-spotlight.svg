@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="520" height="80" viewBox="0 0 520 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Spotlight floor" cx="260" cy="40" rx="260" ry="40" fill="url(#paint0_radial_0_13)"/>
+<defs>
+<radialGradient id="paint0_radial_0_13" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 40) scale(260 40)">
+<stop stop-color="#C7FF2E" stop-opacity="0.35"/>
+<stop offset="1" stop-color="#C7FF2E" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

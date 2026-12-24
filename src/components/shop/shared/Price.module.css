@@ -1,0 +1,17 @@
+.price {
+  color: var(--text-accent);
+  font-family: var(--font-en-body);
+  font-size: var(--price-size, 16px);
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.glyph {
+  font-family: var(--font-currency);
+  font-weight: 700;
+}
+
+:global(html[dir="rtl"]) .price {
+  font-family: var(--font-currency);
+}
